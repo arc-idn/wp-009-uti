@@ -1,0 +1,26 @@
+# Data still required {#sec-data-required}
+
+**Nine additions would answer questions the available data cannot answer.** @tbl-data-required pairs each addition with the question answered and the source.
+
+```{r}
+#| label: tbl-data-required
+#| tbl-cap: "Data still required"
+tab(data.frame(
+  Need = c("Raw claims of the regular sample", "Principal diagnosis for 2015 and 2016 from the other diagnosis fields",
+           "Annual member counts by province, age, sex and segment", "Separation of infection from obstruction in the codes N10-N13",
+           "Urine culture and antibiotic prescription linked to claims", "All diagnoses of a primary care contact",
+           "Hospital identifier and route of admission", "Deaths outside hospital and cause of death", "Household wealth of members"),
+  `Question answered` = c("Can a person repeat the cleaning and the counting from the claims themselves? The results come from summary tables",
+           "Does the cohort of 2015 and 2016 match the later years in the amount per claim?",
+           "What is the annual served rate by group, and do the weights stay below the population?",
+           "How many upper-tract admissions are infections, and how many are obstruction that needs a procedure?",
+           "How much of the escalation to hospital follows resistance or a missed antibiotic?",
+           "How many admitted patients had a contact for urinary symptoms that primary care coded in another way?",
+           "How do the stay, the amount and the death ratio differ between hospitals, and how many admissions arrive through the emergency department?",
+           "How large is the gap between death in hospital and all deaths of the patients, and which deaths are linked to infection?",
+           "How large is the inequality in use by household wealth, in place of the membership segment?"),
+  Source = c("BPJS Kesehatan Sample Data, regular sample", "Same files, with the diagnosis fields coalesced",
+           "Member file of the sample with annual weights", "Claims with four-character codes and procedure codes", "Laboratory and pharmacy records linked to claims",
+           "Primary care records of the sample", "Not in the sample (FKL03 is a date)", "Vital registration", "Household survey linked to membership"),
+  check.names = FALSE))
+```

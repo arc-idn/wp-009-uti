@@ -1,0 +1,104 @@
+---
+title: "Urinary Tract Infection in the JKN Claims Sample, 2015-2024"
+subtitle: "Primary care, hospital admission, death, cost and unequal use, including pyelonephritis, in the claims of Indonesia's national health insurance"
+author: "ARC Research Center, Infectious Disease"
+date: "2026-11-26"
+date-format: "D MMMM YYYY"
+pagetitle: "Urinary Tract Infection and Pyelonephritis in JKN | ARC Institute"
+---
+
+```{=html}
+<!--
+==============================================================================
+Urinary tract infection and pyelonephritis in Indonesia's National Health Insurance (JKN), 2015-2024  (canonical paper, English)
+
+HOW TO RUN IN RSTUDIO
+  1. Open INF-H-02.Rproj (in the parent folder) in RStudio.
+  2. Open this file, analysis/report_uti_EN.qmd, and press Render (or run quarto render report_uti_EN.qmd in the analysis folder).
+     Output: analysis/report_uti_EN.html. The numbers behind every exhibit go to analysis/outputs/tables/, one workbook of them to
+     analysis/outputs/uti_jkn_companion_tables.xlsx and the register of every number in the text to analysis/outputs/_numbers.csv.
+     The render takes about one minute, needs no database, no password and no raw files: it reads the aggregate bundle of the database engine.
+
+FLOW (frozen branch: the folder holds no raw claims; README, section 2)
+  R/sql_engine/engine_uti.R            the database engine that wrote uti_jkn_aggregates.rds on 21 June 2026 (not run by the paper)
+  uti_jkn_aggregates.rds               the aggregate tables of the regular sample (list A)
+  R/04_setup.R                         packages, options, ARC style (R/arc_style.R)
+  R/01_bundle.R                        reads the bundle, gives every category its English label, then runs
+    R/02_rebuilt_objects.R             the ten objects of the 3 July 2026 edition that the bundle lacks (data/frozen/published_2026-07-03/)
+    R/03_corrections.R                 the corrections of edition 3 (data/extract/comorbid_flags.csv, written by R/00_extract.R)
+  R/05_house.R                         centre palette, chart theme, number format, helpers that write the numbers behind every exhibit
+  R/06_text_helpers.R, R/07_numbers.R  number register of the text
+  R/08_figures.R, R/09_tables.R        every figure and every table
+  R/10_workbook.R                      companion workbook
+  sections/*.qmd                       the chapters of the paper
+  references.bib, R/apa.csl            the sources and their style
+==============================================================================
+-->
+```
+
+```{r}
+#| label: setup
+#| include: false
+# Setup of the render: stops unless the render runs in the analysis folder (Quarto runs the chunks of a document in the folder of the
+# document), then runs the steps of the paper in order. Reads the aggregate bundle; writes nothing outside outputs/.
+stopifnot(file.exists("report_uti_EN.qmd"))
+source(file.path("R", "04_setup.R"))          # step 1: packages, options, ARC style
+source(file.path("R", "01_bundle.R"))         # step 2: aggregate bundle -> list A, English labels, rebuilt objects, corrections
+source(file.path("R", "05_house.R"))          # step 3: centre palette, chart theme, helpers of the exhibits
+source(file.path("R", "06_text_helpers.R"))   # step 4: number register, table helper, run information
+source(file.path("R", "07_numbers.R"))        # step 5: every number quoted in the text, registered once
+source(file.path("R", "08_figures.R"))        # step 6: figures
+source(file.path("R", "09_tables.R"))         # step 7: tables
+knitr::opts_chunk$set(dev = "svglite", fig.ext = "svg", fig.align = "center", out.width = "100%")   # vector figures
+```
+
+::: {.edition-line}
+**Edition 6, 26 November 2026.**
+
+**Author and analysis:** ARC Research Center, Infectious Disease.
+:::
+
+# Abstract {.unnumbered}
+
+**Background.** Urinary tract infection is common, and most episodes are treated outside hospital. Admission for the infection is therefore used as a marker of primary care performance. The national health insurance scheme, *Jaminan Kesehatan Nasional* (JKN), pays for primary care and hospital care. Little is known from JKN claims about the patients served by the scheme, the link between primary care and admission, the death ratio, hospital care costs and equality of use. The study described urinary tract infection and pyelonephritis in JKN claims from 2015 to 2024. Eight research questions covered patients served and admitted, patient characteristics, primary care, hospital care and referral, death, coexisting conditions, cost and equality of use.
+
+**Methods.** The study used the regular 1% household sample of the BPJS Kesehatan Sample Data, weighted to produce national projections. A patient is a person with at least one record coded ICD-10 N10-N13, N30 or N39 in hospital care or primary care. The cohort comprised `r N$n_cohort_s$text` sample patients, including `r N$n_hosp_uti_s$text` with a hospital claim. The analysis described patients by year, diagnostic group, age, sex and province. Measures included primary care contacts and recorded primary care contact before admission, hospital care and referral, death in hospital and in the cohort, coexisting conditions, the verified amount of hospital claims (FKL48) and served rates by sex, membership segment and province. The analysis was descriptive, and the hypotheses stated in the framework were tested by description.
+
+**Findings.** The weighted cohort comprised `r N$n_wt_pt$text` patients from 2015 to 2024. The weighted number of patients served per year rose from `r N$y2015$text` in 2015 to `r N$y2019$text` in 2019, fell to `r N$y2021$text` in 2021 and reached `r N$y2024$text` in 2024. Weighted admissions rose from `r N$ad2015$text` to `r N$ad2024$text`. Women made up `r N$f_pct$text` of patients, and the ratio of women to men was `r N$fm_18_44$text` to 1 at ages 18 to 44 years and below 1 at ages 65 years and over. Of the `r N$inp_pts_n$text` sample patients admitted with a code, `r N$noprior_pct$text` had no recorded primary care contact for the infection before admission. Outpatient claims accounted for `r N$set_out$text` of weighted hospital claims. The sample recorded `r N$cfr_d$text` deaths in hospital among `r N$cfr_n$text` inpatient episodes, or `r N$cfr$text` per 100 episodes, with a ratio of `r N$cfr_65$text` at ages 65 years and over. Hypertension (`r N$co_ht$text`), stones (`r N$co_stone$text`) and diabetes (`r N$co_dm$text`) were the most frequent coexisting conditions among patients with a hospital claim. The verified amount of hospital claims was IDR `r N$c_total$text` billion in 2015 to 2024 and IDR `r N$c2024$text` billion in 2024, with inpatient claims accounting for `r N$c_inp_sh$text` of the amount. The cumulative served rate was `r N$seg_ppu$text` per 1,000 members among formal-sector employees and `r N$seg_apbn$text` among members subsidised from the central budget. Across provinces, the cumulative served rate per 100,000 members ranged from `r N$pr_min$text` in Papua to `r N$pr_max$text` in DI Yogyakarta.
+
+**Interpretation.** **JKN claims describe a growing served burden of urinary tract infection codes, mostly among women of working age and older adults. The burden reaches hospital mostly without a recorded primary care contact for the infection, and the burden is served unevenly across membership segments and provinces.** Claims capture patients with a recorded code, so weighted counts do not measure the incidence of urinary tract infection. The upper-tract and unspecified codes include obstruction and other disorders besides infection. The weighted member count exceeds the population of Indonesia, so served rates need checking before use in planning. Death in hospital is a lower bound, the served rate describes use and not need, and the amount covers whole claims that include procedures and dialysis. Separating infection from obstruction in the codes, linking claims to urine cultures and adding annual member counts by province would allow monitoring of admission, outcome and equity of access.
+
+**Keywords:** urinary tract infection; pyelonephritis; national health insurance; claims data; primary care; hospital care; health inequality; Indonesia; JKN
+
+{{< include sections/p01_introduction.qmd >}}
+
+{{< include sections/p02_framework.qmd >}}
+
+{{< include sections/p03_data.qmd >}}
+
+{{< include sections/p05_methods.qmd >}}
+
+{{< include sections/p06_results.qmd >}}
+
+{{< include sections/p08_discussion.qmd >}}
+
+{{< include sections/p09_data_required.qmd >}}
+
+{{< include sections/p11_answers.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
+
+{{< include sections/p10_appendix.qmd >}}
+
+```{r}
+#| label: write-outputs
+#| include: false
+# Closing steps: the register of every number quoted in the text (outputs/_numbers.csv) and the companion workbook
+# (outputs/uti_jkn_companion_tables.xlsx).
+source(file.path("R", "10_workbook.R"))
+write_numbers()
+write_workbook()
+```

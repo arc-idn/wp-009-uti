@@ -1,0 +1,70 @@
+# Data {#sec-data}
+
+## Source and sample {#sec-source}
+
+**The study uses the regular sample of the BPJS Kesehatan Sample Data, a 1% household sample of JKN members.** The three record types in the sample are outpatient and inpatient hospital claims (FKRTL), primary care contacts (FKTP) and a member file. Each record carries a weight (PSTV15) for projecting the sample to all JKN members. Each exhibit identifies whether the counts are sample counts, nationally projected weighted counts or both. The analysis first cleaned the claims and counted them in summary tables. All results use the summary tables, so the analysis does not recount individual claims. Five tables use an earlier calculation of the same data without recomputation (@sec-checks).
+
+## Cohort and case definition {#sec-cohort}
+
+**A patient is a person with at least one record coded N10-N13, N30 or N39 in hospital care or primary care from 2015 to 2024.** The International Classification of Diseases, 10th revision (ICD-10), classifies N10 to N12 as tubulo-interstitial nephritis, with N10 acute, N11 chronic and N12 not specified as acute or chronic. ICD-10 classifies N13 as obstructive and reflux uropathy, N30 as cystitis, N39 as other disorders of the urinary system and N39.0 as urinary tract infection of unspecified site [@icd10who]. A hospital claim counts if a qualifying code appears in any of five diagnosis fields (principal diagnosis FKL15A, FKL16, FKL17A or FKL18, or secondary diagnosis SDX). A primary care contact counts if FKP15 contains a qualifying diagnosis code. The cohort comprises `r N$n_cohort_s$text` sample patients and `r N$n_wt_pt$text` weighted patients (@tbl-cohort). Of the sample patients, `r N$n_hosp_uti_s$text` have a hospital claim with a code and `r N$n_fktp_pts_s$text` have a primary care contact with a code.
+
+```{r}
+#| label: tbl-cohort
+#| tbl-cap: "Construction of the cohort of patients with urinary tract infection in the regular sample, 2015-2024"
+t_cohort()
+```
+
+*Note.* The table shows unweighted sample counts of patients. A patient can belong to several rows. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+**Each patient belongs to one diagnostic group, the most severe among the patient’s codes, in order from upper tract (N10-N13) to cystitis (N30) to unspecified (N39).** Of the weighted patients, `r N$g_pyelo$text` belong to the upper-tract group, `r N$g_cyst$text` to the cystitis group and `r N$g_n39$text` to the unspecified group (@tbl-strata). A patient can have several codes over the years, and the most severe code ever recorded determines the diagnostic group. The yearly tables count a patient once per year with a record, so a patient can appear in several years.
+
+```{r}
+#| label: tbl-strata
+#| tbl-cap: "Patients by diagnostic group"
+t_strata()
+```
+
+*Note.* A patient’s diagnostic group is the most severe group among all codes recorded for the patient in 2015-2024. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+**The group names overstate infection because the upper-tract group includes obstructive uropathy and the unspecified group includes disorders other than infection.** Among the 20 most frequent four-character codes, N13 codes make up `r N$c_n13_all$text` of claims with a four-character code, and acute pyelonephritis (N10) makes up `r N$c_n10$text` (@tbl-dx4). Hydronephrosis without a stated cause (N13.3, `r N$c_n133$text`) and hydronephrosis with obstruction by a stone (N13.2, `r N$c_n132$text`) are the most frequent upper-tract codes. Within the unspecified group, N39.0 (urinary tract infection, site not specified) holds `r N$c_n390$text` of the claims, and codes for unspecified disorders and incontinence hold another `r N$c_n39_other$text`. Men make up `r N$ut_male$text` of weighted patients with an upper-tract code, against `r N$all_male$text` of all patients. The analysis reads the group labelled "pyelonephritis / upper UTI" in the data as "upper-tract code".
+
+**The cohort includes `r N$unk_s$text` sample patients without a record in the member file, representing `r N$unk_pct$text` of the weighted patients.** The member file supplies province, sex and date of birth, so the age, sex and island tables exclude patients without a member record. The tables of diagnostic group, year, service layer and cost include patients without a member record.
+
+## Definitions and measures {#sec-measures}
+
+**The caption for each exhibit names the measure’s unit and denominator.** @tbl-definitions lists the measures used in the results.
+
+```{r}
+#| label: tbl-definitions
+#| tbl-cap: "Measures, units and denominators"
+tab(data.frame(
+  Measure = c("Patient", "Claim", "Inpatient episode", "Diagnostic group", "Age group", "Death in hospital (FKL14 = 3)", "Stay",
+              "Verified amount (FKL48)", "Served rate", "Membership segment (PSTV08)", "Entitled ward class (PSTV07)", "Hospital class (FKL09)", "Recurrence"),
+  Definition = c(
+    "A person with at least one coded record in 2015-2024, counted once; weighted by PSTV15",
+    "One hospital record of outpatient or inpatient care with a code of the case definition",
+    "One inpatient claim; the unit of stay and of death in hospital",
+    "Upper tract (N10-N13), cystitis (N30) or unspecified (N39), the most severe code of the patient",
+    "Age at the year of the record, from the date of birth in the member file: 0-4, 5-17, 18-44, 45-64 and 65 years and over",
+    "The outcome recorded at discharge; deaths outside hospital are not recorded",
+    "Date of discharge minus date of admission, for stays of 0 to 365 days",
+    "The amount that BPJS Kesehatan verified and paid for the claim, in Indonesian rupiah (IDR); the claimed amount is not used",
+    "Weighted patients served divided by weighted members of the group, per 1,000 or per 100,000; cumulative over 2015-2024 unless the caption says a year",
+    "PPU (formal-sector employees), PBPU (informal self-paying members), Bukan Pekerja (non-workers), PBI APBN (members subsidised from the central budget), PBI APBD (members subsidised from regional budgets)",
+    "Class 1, 2 or 3 of the hospital ward to which the member is entitled; class 3 includes the subsidised members",
+    "Class A, B, C or D hospital, or a special or other hospital, as coded in the claim",
+    "A new episode of the patient after a gap of more than 30 days since the previous record"),
+  check.names = FALSE))
+```
+
+## What the data checks found {#sec-checks}
+
+**Seven data checks inform the interpretation of the results.** First, the principal diagnosis field (FKL15A) is empty for hospital claims in 2015 and 2016, so claims from both years carry a code in another diagnosis field. Comparisons of the amount per claim in either year with later years require caution. Second, the weighted member file totals `r N$member_total$text` million people enrolled at any time in 2015 to 2024, while the population of Indonesia was `r N$pop2024$text` million in 2024 [@worldbank2026]. Cumulative served rates by sex, segment, island and province use the member file total as the denominator. Without annual member counts by province, age and segment, the data do not allow year-by-year checks of the weights. Third, the annual rate per 100,000 members uses annual membership totals from the national social security council (DJSN), from `r N$d_jkn2015$text` million in 2015 to `r N$d_jkn2024$text` million in 2024. The source of the totals was not checked again. Fourth, the patient-count tables combine primary care and hospital care, whereas the tables of stay, setting, ownership, referral and amount cover hospital claims only. Across all tables, the sample contains `r N$fk_raw_total$text` primary care contacts for 2015 to 2024. Fifth, five tables use an earlier calculation of the same data without recomputation. The five are the referral link by setting (@fig-gate), raw in-sample spending (a column of @tbl-cost-year), unit cost per claim (@fig-unit), concentration indices (@fig-ci) and age-standardised ratios (@fig-agestd). Sixth, some four-character codes in the claims lack an English name, so the analysis uses the WHO classification to name each code. Seventh, the analysis ran `r N$val_n$text` arithmetic checks on the summary tables before using them, and `r N$val_ok$text` of `r N$val_n$text` passed (@tbl-validator).
+
+```{r}
+#| label: tbl-validator
+#| tbl-cap: "Arithmetic checks of the summary tables"
+t_validator()
+```
+
+*Note.* Status OK means that the check passed. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; this study.

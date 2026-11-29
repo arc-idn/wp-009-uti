@@ -1,0 +1,37 @@
+```{r}
+#| label: tbl-code-map
+#| tbl-cap: "Code map of the analysis folder"
+# Every script of the paper, what it does, what it reads and what it writes.
+tab(data.frame(
+  File = c("report_uti_EN.qmd, sections/p01 to p11", "R/00_extract.R", "R/sql_engine/engine_uti.R", "R/01_bundle.R", "R/02_rebuilt_objects.R", "R/03_corrections.R", "R/04_setup.R", "R/05_house.R",
+           "R/06_text_helpers.R", "R/07_numbers.R", "R/08_figures.R", "R/09_tables.R", "R/10_workbook.R", "R/arc_style.R, R/arc_report_quarto.css, R/_arc/arc-report.scss, R/mobile_toc.html, R/apa.csl",
+           "_quarto.yml, R/inline_css.R", "references.bib", "data/exhibit_map.csv", "data/frozen/published_2026-07-03/", "data/extract/comorbid_flags.csv", "uti_jkn_aggregates.rds"),
+  `What it does` = c(
+    "The paper: runs the steps below in order, draws its exhibits and writes its text",
+    "Database step: one SELECT that writes one row per hospital patient with the condition flags; run by an authorised person, not by the paper; the password is read from the environment and never from a file",
+    "The database engine of 21 June 2026 that wrote the aggregate bundle; not run by the paper; needs the database and a password in the environment; the two corrections of edition 3 are included",
+    "Reads the aggregate bundle, turns bigint counts into numbers, gives every category an English label, names the four-character codes from the WHO classification, then runs the two scripts below",
+    "Rebuilds the ten objects of the 3 July 2026 edition that the bundle lacks, from the bundle or from the frozen tables",
+    "The corrections of edition 3: shares of coexisting conditions over the patients with a hospital claim, and the number of conditions per patient",
+    "Checks the packages, sets the options and the ARC style",
+    "Centre palette, chart theme, number format and the helpers that write the numbers behind every exhibit",
+    "Number register, text table helper and run information",
+    "Registers every number quoted in the text, with the outside figures and their sources",
+    "Every figure of the paper and the framework diagram",
+    "Every table of the paper",
+    "Companion workbook of the tables",
+    "Page style, contents panel, phone layout and reference style",
+    "Quarto project: options of the page, and the step that inlines the theme stylesheets after rendering",
+    "The sources cited in the paper",
+    "Where each exhibit of the earlier edition is now",
+    "The five tables of the 3 July 2026 edition that cannot be recomputed from the folder, and reference copies of four tables",
+    "The condition flags of the 55,661 hospital patients that the database step writes",
+    "The aggregate tables of the regular sample (list A); kept at its path because other scripts read it"),
+  Reads = c("R scripts, sections, bundle, bibliography", "Database tables of the regular sample", "Database tables of the regular sample", "uti_jkn_aggregates.rds", "List A, data/frozen/", "List A, data/extract/",
+            "R/arc_style.R", "List A", "Nothing", "List A", "List A and house objects", "List A and house objects", "Tables written by the exhibits", "Nothing", "Nothing", "Nothing", "Nothing", "Nothing", "Nothing", "Nothing"),
+  Writes = c("report_uti_EN.html", "data/extract/comorbid_flags.csv", "uti_jkn_aggregates.rds", "List A", "List A", "List A", "Empty output folders", "Nothing", "outputs/_numbers.csv (at the end)", "Number register",
+             "outputs/tables/ (data of each figure)", "outputs/tables/ (data of each table)", "outputs/uti_jkn_companion_tables.xlsx", "Nothing", "Inlined page", "Nothing", "Nothing", "Nothing", "Nothing", "Nothing"),
+  check.names = FALSE))
+```
+
+*Note.* The folder holds no raw claims. The paper starts from the aggregate bundle of the engine, which is the frozen branch of the template of the first paper of this series, and the numbers of the earlier edition are reproduced from the bundle and from five frozen tables. *Source:* this study.

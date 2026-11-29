@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this paper, its code or its tables, please cite the working paper as below."
+type: software
+title: "Urinary Tract Infection in the JKN Claims Sample, 2015-2024"
+version: "1"
+date-released: 2026-11-29
+url: "https://arcinstitute.or.id/working-papers/9/"
+repository-code: "https://github.com/arc-idn/wp-009-uti"
+license:
+  - CC-BY-4.0
+  - MIT
+authors:
+  - name: "ARC Research Center, Infectious Disease"
+abstract: "Urinary tract infection is common, and most episodes are treated outside hospital. Admission for the infection is therefore used as a marker of primary care performance. The national health insurance scheme, Jaminan Kesehatan Nasional (JKN), pays for primary care and hospital care. Little is known from JKN claims about the patients served by the scheme, the link between primary care and admission, the death ratio, hospital care costs and equality of use. The study described urinary tract infection and pyelonephritis in JKN claims from 2015 to 2024. Eight research questions covered patients served and admitted, patient characteristics, primary care, hospital care and referral, death, coexisting conditions, cost and equality of use."
+keywords:
+  - "JKN Services"
+  - "urinary tract infection"
+  - "pyelonephritis"
+  - "infection"
+  - "JKN"
+  - "utilisation"
+preferred-citation:
+  type: report
+  title: "Urinary Tract Infection in the JKN Claims Sample, 2015-2024"
+  authors:
+    - name: "ARC Research Center, Infectious Disease"
+  institution:
+    name: "ARC Institute"
+  collection-title: "ARC Working Papers"
+  number: "9"
+  volume: 1
+  issue: "2"
+  version: "1"
+  year: 2026
+  month: 11
+  date-published: 2026-11-29
+  url: "https://arcinstitute.or.id/working-papers/9/"
+  license: CC-BY-4.0

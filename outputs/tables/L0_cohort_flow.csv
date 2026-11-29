@@ -1,0 +1,8 @@
+"Stage","Patients (sample)"
+"Members of the regular sample (JKN members sampled)",2590751
+"Members with at least one hospital (FKRTL) claim of any cause",976214
+"Patients with at least one UTI diagnosis (N10-N13, N30, N39) in a hospital claim",55661
+"Patients with at least one pyelonephritis or upper-tract diagnosis (N10-N13)",13984
+"Patients with at least one admission coded UTI",30418
+"Patients seen in primary care (FKTP) with a UTI diagnosis (FKP15)",47451
+"Analytic cohort: UTI patients in primary care, hospital care or both",92764

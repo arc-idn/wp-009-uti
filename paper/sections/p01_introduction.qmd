@@ -1,0 +1,34 @@
+# Introduction {#sec-intro}
+
+## Urinary tract infection and pyelonephritis {#sec-intro-disease}
+
+**Urinary tract infection is one of the most common bacterial infections, and most episodes are treated outside hospital.** Urinary tract infection accounts for `r N$foxman_amb$text` of all ambulatory visits in the United States [@foxman2014]. The Global Burden of Disease study estimated that more than `r N$zeng_n$text` people worldwide had a urinary tract infection in 2019, with `r N$zeng_d$text` deaths and `r N$zeng_dalys$text` disability-adjusted life years due to the infection [@zeng2022]. Women are significantly more likely than men to have a urinary tract infection. Among women, `r N$foxman_third$text` need antibiotics for at least one episode by age 24 years, and `r N$foxman_half$text` of all women have one episode in a lifetime. Pregnant women, older people, people with diabetes and people with a urinary tract abnormality have a higher risk [@foxman2002].
+
+**Infection that spreads from the bladder to the kidney needs closer care, and urinary tract obstruction makes infection more dangerous.** International guidelines distinguish acute uncomplicated cystitis and pyelonephritis in non-pregnant premenopausal women with no known urological abnormality from infection in other patients [@gupta2011]. Among patients in a United States hospital sample with both a urinary tract infection and an obstructing stone in the ureter or kidney, delayed decompression raised the odds of death in hospital by `r N$haas_or$text` [@haas2020]. Diabetes also raises the risk and severity of urinary tract infection [@nitzan2015], and pregnancy changes the choice of treatment [@ansaldi2023].
+
+**Antibiotic resistance limits oral treatment options, and resistance is high in Indonesia.** A population-based surveillance study on two Indonesian islands tested `r N$sug_n$text` patients with symptoms of urinary tract infection and found `r N$sug_pos$text` positive cultures. The study concluded that resistance to commonly available empirical options is high [@sugianli2017]. A review of urinary tract infection epidemiology and treatment identified resistance and frequent recurrence as threats to the economic burden of the infection [@flores2015]. A study of United States hospital records proposed that growing resistance may shift care from outpatient treatment to hospital admission, because hospital stays for the infection rose by `r N$simm_inc$text` between 1998 and 2011. The study put the 2011 total at about `r N$simm_n$text` stays costing `r N$simm_cost$text` [@simmering2017].
+
+## Urinary tract infection as an ambulatory care sensitive condition {#sec-intro-acsc}
+
+**Hospital admission for urinary tract infection is used as a marker of primary care performance and requires careful interpretation.** An ambulatory care sensitive condition is one for which timely and effective outpatient care can lower the number of admissions. In New York City, admission rates for ambulatory care sensitive conditions were higher in low-income areas, where appropriate outpatient care was less accessible [@billings1993]. A systematic review of `r N$ros_n$text` papers found an inverse association between access to primary care and avoidable hospitalisation in `r N$ros_pct$text` of the papers. The review supports using avoidable hospitalisation as an indicator of primary care quality when adjustment factors are applied [@rosano2013]. Claims cannot show whether an individual admission could have been avoided. The indicator therefore applies only to groups of patients.
+
+## Urinary tract infection in the national health insurance scheme {#sec-intro-jkn}
+
+**The national health insurance scheme pays for urinary tract infection care in primary care and hospitals.** The scheme, *Jaminan Kesehatan Nasional* (JKN), began in 2014 and was reported in 2019 to cover `r N$agu_cov$text` people, making JKN the world's largest single-payer scheme [@agustina2019]. The social health insurance agency, BPJS Kesehatan, pays primary care facilities (FKTP) by capitation and hospitals (FKRTL) per episode through groups in the Indonesian case-based groups system (INA-CBG). A hospital claim therefore records diagnosis codes, admission and discharge dates, the severity level of the INA-CBG group, the outcome at discharge and the verified amount paid. A primary care contact record carries a diagnosis code but no amount. The study uses no community survey of urinary tract infection.
+
+## What claims can and cannot show {#sec-intro-why}
+
+**Claims describe who used primary care and hospital care for urinary tract infection and what hospital care cost, but claims say nothing about infection that never produced a record.** Claims can show the number of patients served, diagnostic code, age, sex, membership segment and province, as well as the stay, death in hospital and verified amount. Claims cannot show urine culture results, the antibiotic prescribed, infection treated at home or in private care paid by the patient, or death outside hospital. Claims therefore show only JKN's served burden of urinary tract infection, leaving the community burden unmeasured.
+
+## Research questions {#sec-intro-rq}
+
+**The paper answers eight research questions on the patients with urinary tract infection served by JKN.**
+
+1. **RQ1.** How many patients with urinary tract infection were served each year, how many were newly served and how many were admitted?
+2. **RQ2.** Who are the patients by diagnostic group, age and sex, and where do the patients live?
+3. **RQ3.** How much care did primary care provide, and how many patients admitted to hospital had a recorded primary care contact for urinary tract infection before admission?
+4. **RQ4.** How do patients use hospital care by setting, stay, hospital class, ownership, emergency admission, recurrence and referral?
+5. **RQ5.** How many patients die, in hospital and in the cohort, and which patients?
+6. **RQ6.** Which other conditions accompany urinary tract infection in hospital claims?
+7. **RQ7.** What does hospital care for urinary tract infection cost JKN, and how is the amount spread?
+8. **RQ8.** Is use equal across sex, membership segment and province?

@@ -1,0 +1,61 @@
+# Discussion {#sec-discussion}
+
+## Principal findings {#sec-principal}
+
+**JKN claims show a large and growing served burden of urinary tract codes, concentrated in women of working age and older adults.** Most treatment was in outpatient hospital care, while most of the amount paid went to inpatient care. The weighted cohort comprised `r N$n_wt_pt$text` patients from 2015 to 2024. The weighted number of patients served per year rose from `r N$y2015$text` to `r N$y2024$text`, growing `r N$gain1524$text` times while membership grew `r N$memgain$text` times. Hospital admissions rose `r N$adgain1524$text` times. Women made up `r N$f_pct$text` of the patients, and the ratio of women to men was `r N$fm_18_44$text` to 1 at ages 18 to 44 years and below 1 at ages 65 years and over. Of the patients admitted to hospital, `r N$noprior_pct$text` had no recorded primary care contact for the infection. Deaths in hospital per 100 inpatient episodes numbered `r N$cfr$text` and rose to `r N$cfr_65$text` at ages 65 years and over. Inpatient claims accounted for `r N$c_inp_sh$text` of the verified amount, and the served rate was `r N$seg_ratio$text` times higher among formal-sector employees than among members subsidised from the central budget.
+
+## Comparison with other studies {#sec-compare}
+
+**The rise of hospital admissions and the excess of women match the pattern reported elsewhere, and the scale of the rise reflects the growth of the scheme as well.** Hospital stays for urinary tract infection in the United States rose by `r N$simm_inc$text` between 1998 and 2011, with a larger rise among women and older patients [@simmering2017]. Weighted JKN admissions rose `r N$adgain1524$text` times between 2015 and 2024, while membership grew `r N$memgain$text` times, so the two admissions series are not comparable in scale or period. Women are significantly more likely than men to have a urinary tract infection [@foxman2002], and the served rate among women was `r N$sr_ratio$text` times the rate among men. The reversal of the sex ratio at ages 65 years and over is consistent with obstruction as a cause of infection in older men [@haas2020].
+
+**The coexisting conditions of the patients match the risk factors in the literature.** Diabetes raises the risk and severity of urinary tract infection [@nitzan2015], and claims recorded diabetes for `r N$co_dm$text` of the patients with a hospital claim. Stones obstruct the urinary tract and make infection dangerous [@haas2020], and claims recorded stones for `r N$co_stone$text` of the patients. Claims recorded pregnancy-related conditions for `r N$co_preg$text` of the patients with a hospital claim, and urinary tract infection is common in pregnancy, affecting an estimated `r N$ans_uti$text` of pregnant women [@ansaldi2023].
+
+**The link between low income and admission for an ambulatory care sensitive condition appears in the share of patients ever admitted.** In New York City, admissions for such conditions were more frequent in low-income areas [@billings1993], and a systematic review found an inverse association between access to primary care and avoidable hospitalisation in `r N$ros_pct$text` of `r N$ros_n$text` papers [@rosano2013]. In JKN claims, the share of patients ever admitted was `r N$ses_bp$text` among non-workers and `r N$ses_ppu$text` among formal-sector employees, so the share of patients admitted was higher in the segments with less income. The association is weak (Cramér's V `r N$ses_v$text`), and the claims cannot separate need from access.
+
+**The resistance of the bacteria in Indonesia can limit oral treatment, and the claims carry no information on resistance.** The population-based study on two islands found high resistance to commonly available empirical treatment options [@sugianli2017]. Claims record neither the culture nor the antibiotic, so claims cannot show whether resistance contributes to the rise in hospital care.
+
+## Interpretation by hypothesis {#sec-hypotheses}
+
+**H1 is supported.** The weighted number of patients rose from `r N$y2015$text` in 2015 to `r N$y2019$text` in 2019, fell by `r N$fall1920$text` in 2020, and reached `r N$y2024$text` in 2024. Weighted admissions rose `r N$adgain1524$text` times. The fall in 2020 and 2021 coincides with the pandemic, and claims cannot explain the fall.
+
+**H2 is supported.** Women made up `r N$f_pct$text` of the patients, the ratio of women to men was `r N$fm_18_44$text` to 1 at ages 18 to 44 years, and men outnumbered women at ages 65 years and over (@fig-agesex).
+
+**H3 is supported with a caveat.** Primary care accounted for `r N$u_fksh2024$text` of contacts in 2024, and `r N$noprior_pct$text` of admitted patients had no recorded primary care contact for the infection. The share without a recorded contact is an upper bound because primary care records one diagnosis per contact and claims omit private care.
+
+**H4 is supported.** Outpatient claims made up `r N$set_out$text` of weighted hospital claims. In 2024, `r N$gate_out2024$text` of outpatient episodes and `r N$gate_inp2024$text` of inpatient episodes had a recorded referral number from primary care.
+
+**H5 is supported.** Deaths in hospital per 100 inpatient episodes numbered `r N$cfr$text` and rose from `r N$cfr_18_44$text` at ages 18 to 44 years to `r N$cfr_65$text` at ages 65 years and over. Death in the cohort was recorded for `r N$mort_pyelo$text` of patients with an upper-tract code and `r N$mort_low$text` of other patients. The hospital death ratio was highest in the unspecified group.
+
+**H6 is supported.** Hypertension, stones and diabetes were the three most frequent coexisting conditions.
+
+**H7 is supported.** Inpatient claims accounted for `r N$c_inp_sh$text` of the amount. The served rate was lower for members subsidised from the central and regional budgets (`r N$seg_apbn$text` and `r N$seg_apbd$text` per 1,000) than for formal-sector employees (`r N$seg_ppu$text`). The lowest provincial rates were in Papua, Maluku and parts of Sumatra and Kalimantan.
+
+## Limitations {#sec-limitations}
+
+**Claims describe patients who reached care and received a code, and the figures are not the burden of the infection in the community.** Mild infection treated at home or in private care does not appear in claims, and claims carry no urine culture. The figures are served burden.
+
+**Some case definition codes do not describe infection, and the diagnostic group names overstate infection.** The upper-tract group includes obstructive uropathy and hydronephrosis, and men make up `r N$ut_male$text` of the patients with an upper-tract code. The unspecified group includes unspecified disorders and incontinence alongside N39.0. The reading of an upper-tract admission as an avoidable admission for infection therefore applies to part of the group only.
+
+**The weights, the member file and the annual membership need a check before the rates are used for planning.** The weighted member file totals `r N$member_total$text` million people against a population of `r N$pop2024$text` million in 2024 [@worldbank2026]. The annual rate per 100,000 members uses totals from the national social security council without a further check. The cumulative provincial rates use ten years of enrolment.
+
+**The amount covers the whole claim and not the treatment of the infection.** Procedures and dialysis dominate the payment groups with the highest amount, and the analysis does not allocate the amount of a claim to the infection. Amounts for 2015 and 2016 come from claims identified through other diagnosis fields.
+
+**The primary care contact before admission is incomplete.** Primary care records one diagnosis per contact, and capitation payment requires no detailed record, so the share of admitted patients without a recorded primary care contact overstates the share without any contact.
+
+**Coexisting conditions are read from hospital diagnoses only.** The analysis excludes primary care diagnoses and the principal diagnosis field is empty in 2015 and 2016, so the shares are likely too low.
+
+**Five tables come from an earlier calculation of the same data, without recalculation.** The analysis did not recalculate the referral link by setting, raw in-sample spending, unit cost per claim, concentration indices or age-standardised ratios (@sec-checks).
+
+**Deaths are counted in hospital only, and the death in the cohort is death from any cause.** The ratio of deaths in hospital is a lower bound, and the member file records the year of death without a cause. The analysis does not test differences in the death ratios.
+
+## Implications for JKN and programme monitoring {#sec-implications}
+
+**BPJS Kesehatan and the Ministry of Health can monitor admissions with an upper-tract code and the share of admitted patients without a recorded primary care contact, after separating obstruction from infection in the codes.** Of the admitted patients, `r N$prior_pct$text` had a recorded primary care contact before admission. The share would be a useful measure of the link between primary care and hospital care if primary care recorded all diagnoses for each contact. A monitoring table by individual code would separate acute pyelonephritis (N10) and pyonephrosis (N13.6) from hydronephrosis and stones [@icd10who].
+
+**Women aged 18 to 44 years and adults aged 65 years and over are the two groups for early recognition and early treatment of urinary tract infection.** The ratio of women to men was `r N$fm_18_44$text` to 1 at ages 18 to 44 years, and deaths in hospital numbered `r N$cfr_65$text` per 100 episodes at ages 65 years and over. Claims cannot show whether earlier treatment would have prevented admission or death.
+
+**Prevention of admissions would lower the amount that JKN pays, and the saving is smaller than the difference between the mean amounts of an inpatient and an outpatient claim.** An inpatient claim with an upper-tract code costs about `r N$uc_ratio$text` times an outpatient claim with the same code, and the 12 payment groups with the highest amount carry `r N$cbg12_sh$text` of the amount. Part of the upper-tract admissions needs a procedure for obstruction, and no outpatient care replaces that procedure.
+
+**The served rates show where use is low, and the rates do not show whether illness is low.** Rates of `r N$seg_apbn$text` and `r N$seg_apbd$text` per 1,000 among subsidised members and `r N$pr_min$text` per 100,000 in Papua call for checks on access to care and coding among subsidised members and in Papua before inferring lower need.
+
+**A link between claims and culture results would show how resistance shapes the choice between outpatient and hospital care.** Linking surveillance data on culture and susceptibility, such as data from the study on two islands [@sugianli2017], to claims by patient would allow the analysis.

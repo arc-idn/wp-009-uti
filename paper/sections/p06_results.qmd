@@ -1,0 +1,549 @@
+# Results {#sec-results}
+
+## The served population at a glance {#sec-overview}
+
+**From 2015 to 2024, JKN served `r N$n_wt_pt$text` weighted patients with a urinary tract infection code. The yearly number rose `r N$gain1524$text` times, and most of the amount paid went to inpatient care.** The weighted cohort included `r N$n_wt_pt$text` patients. The weighted number served rose from `r N$y2015$text` in 2015 to `r N$y2024$text` in 2024 (@tbl-headline). Hospital admissions rose faster than membership (RQ1). Most patients admitted to hospital had no recorded primary care contact for the infection (RQ3), and the sample had `r N$cfr$text` deaths in hospital per 100 inpatient episodes (RQ5). The verified amount reached IDR `r N$c2024$text` billion in 2024 (RQ7). Served rates differ by sex, membership segment and province (RQ8).
+
+```{r}
+#| label: tbl-headline
+#| tbl-cap: "Headline figures of the report"
+tab(data.frame(
+  Indicator = c("Patients served, 2015-2024 (weighted)", "Patients served in 2024 (weighted)", "Patients served in 2024 per 100,000 members",
+                "Inpatient episodes in 2024 (weighted)", "Patients with an upper-tract code (weighted share)",
+                "Admitted patients without a recorded primary care contact (sample share)", "Female to male served rate (cumulative)",
+                "Deaths in hospital per 100 inpatient episodes (sample)", "Verified amount of hospital claims in 2024 (weighted)",
+                "Share of the amount, 2015-2024, in inpatient claims"),
+  Value = c(N$n_wt_pt$text, N$y2024$text, N$rate2024$text, N$ad2024$text, N$g_pyelo$text, N$noprior_pct$text, paste0(N$sr_ratio$text, " times"),
+            N$cfr$text, paste("IDR", N$c2024$text, "billion"), N$c_inp_sh$text),
+  check.names = FALSE))
+```
+
+*Note.* Weighted figures project the sample to all JKN members. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; this study.
+
+## RQ1: How many patients were served each year, how many were newly served and how many were admitted? {#sec-rq1}
+
+### Patients served per year {#sec-rq1-trend}
+
+**The weighted number of patients served rose from `r N$y2015$text` in 2015 to `r N$y2019$text` in 2019, fell in 2020 and 2021, then reached `r N$y2024$text` in 2024.** The weighted count rose from `r N$y2017$text` in 2017 to `r N$y2019$text` in 2019, then fell to `r N$y2020$text` in 2020, down `r N$fall1920$text`, and to `r N$y2021$text` in 2021, `r N$fall1921$text` below the 2019 count. The count rose to `r N$y2022$text` in 2022 and `r N$y2023$text` in 2023. The 2024 count was `r N$gain1924$text` above the 2019 count (@fig-prev-total; companion @tbl-prev-total in the Appendix). Sample counts followed the same trend, from `r N$raw2015$text` patients in 2015 to `r N$raw2019$text` in 2019 and `r N$raw2024$text` in 2024, so weighting alone does not explain the rise. The fall in 2020 and 2021 coincides with the COVID-19 pandemic, and claims cannot separate a lower number of infections from lower use of care.
+
+```{r}
+#| label: fig-prev-total
+#| fig-cap: "**Patients served per year, 2015-2024.** Weighted patients with a code N10-N13, N30 or N39 in primary care or hospital care, each patient counted once in the year. Companion: @tbl-prev-total. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5
+f_prev_total()
+```
+
+**The rate per 100,000 JKN members grew more slowly than the number of patients, and the rate in 2024 is above the rate before the pandemic.** The rate was `r N$rate2015$text` per 100,000 members in 2015, `r N$rate2019$text` in 2019, `r N$rate2021$text` in 2021 and `r N$rate2024$text` in 2024, with the 2024 rate `r N$rategain1924$text` above the 2019 rate and `r N$rategain1524$text` above the 2015 rate (@fig-prev-rate; companion @tbl-prev-rate). Membership grew `r N$memgain$text` times from `r N$d_jkn2015$text` million in 2015 to `r N$d_jkn2024$text` million in 2024 and the rate grew `r N$ratex$text` times, so the rise in patient numbers follows both membership growth and a higher rate of use or recording. Claims cannot show whether greater use or more recording explains the higher rate.
+
+```{r}
+#| label: fig-prev-rate
+#| fig-cap: "**Patients served per 100,000 JKN members, 2015-2024.** Weighted patients of the year divided by the membership of the national social security council (DJSN) of the year. Companion: @tbl-prev-rate. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; DJSN membership."
+#| fig-width: 8
+#| fig-height: 5
+f_prev_rate()
+```
+
+**The upper-tract group grew faster than the other groups, and the unspecified group stayed the largest in every year.** The upper-tract group made up `r N$sh_pyelo2015$text` of patients in 2015 (`r N$y_pyelo2015$text` patients) and `r N$sh_pyelo2024$text` of patients in 2024 (`r N$y_pyelo2024$text` patients). The unspecified group’s share fell from `r N$sh_n39_2015$text` to `r N$sh_n39_2024$text` of patients (@fig-prev-grp; companion @tbl-prev-grp). The unspecified code N39 therefore dominates the served volume, a measure of use with no indication of diagnostic precision (@sec-cohort).
+
+```{r}
+#| label: fig-prev-grp
+#| fig-cap: "**Patients served per year by diagnostic group, 2015-2024.** Weighted patients, each patient assigned to the most severe group among the codes of the patient. Companion: @tbl-prev-grp. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5
+f_prev_grp()
+```
+
+### Patients served for the first time {#sec-rq1-new}
+
+**Newly served patients numbered `r N$new2016$text` in 2016, `r N$new2019$text` in 2019, `r N$new2021$text` in 2021 and `r N$new2024$text` in 2024, but the early figures overstate the number newly served.** A patient counts as newly served in the year of the first record. Records start in 2015, so almost all patients in 2016 count as newly served (`r N$newsh2016$text` of patients in 2016), compared with `r N$newsh2024$text` in 2024 (@fig-incidence). The shorter look-back in the early years inflates the early numbers. Only comparisons across later years are therefore valid.
+
+```{r}
+#| label: fig-incidence
+#| fig-cap: "**Patients with a first record in the year, 2016-2024.** Weighted patients whose first record in 2015-2024 falls in the year; the data start in 2015, so the first years overstate new patients. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.6
+f_incidence()
+```
+
+### Patients admitted per year {#sec-rq1-adm}
+
+**The weighted number of patients admitted to hospital with a code rose from `r N$ip2015$text` in 2015 to `r N$ip2024$text` in 2024. The number of admissions rose faster than the number of patients served.** Admissions numbered `r N$ad2015$text` in 2015 and `r N$ad2019$text` in 2019, fell to `r N$ad2021$text` in 2021 and reached `r N$ad2024$text` in 2024. The 2024 admission count was `r N$adgain1524$text` times the 2015 count and `r N$adgain1924$text` above the 2019 count (@fig-inp-pts and @fig-inp-adm; companions @tbl-inp-pts and @tbl-inp-adm). Weighted admitted patients were `r N$ipsh2015$text` of patients served in 2015, `r N$ipsh2019$text` in 2019, `r N$ipsh2021$text` in 2021 and `r N$ipsh2024$text` in 2024. The 2024 sample included `r N$ipraw2024$text` admitted patients and `r N$adraw2024$text` admissions. The share of admitted patients fell between 2015 and 2019 because primary care contacts grew faster than admissions (@sec-rq3). The rise after 2021 shows that admissions for these codes are a growing part of care paid for by JKN.
+
+```{r}
+#| label: fig-inp-pts
+#| fig-cap: "**Patients admitted to hospital with a urinary tract infection code, 2015-2024.** Weighted patients with at least one admission coded N10-N13, N30 or N39 in the year. Companion: @tbl-inp-pts. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5
+f_inp_pts()
+```
+
+```{r}
+#| label: fig-inp-adm
+#| fig-cap: "**Admissions (inpatient episodes) with a urinary tract infection code, 2015-2024.** Weighted inpatient episodes per year. Companion: @tbl-inp-adm. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5
+f_inp_adm()
+```
+
+## RQ2: Who are the patients by diagnostic group, age and sex, and where do the patients live? {#sec-rq2}
+
+### Diagnostic groups and codes {#sec-rq2-groups}
+
+**Unspecified codes made up `r N$g_n39$text` of the weighted patients, and obstructive uropathy codes made up much of the upper-tract group.** The unspecified group included `r N$g_n39_n$text` weighted patients (`r N$g_n39$text`), the cystitis group accounted for `r N$g_cyst$text` and the upper-tract group included `r N$g_pyelo_n$text` patients (`r N$g_pyelo$text`) (@fig-strata). The upper-tract group was much larger among hospital patients than among primary care patients, accounting for `r N$g_pyelo_fkrtl$text` of hospital patients and `r N$g_pyelo_fktp$text` of primary care patients (@tbl-table1). @tbl-dx4 lists the 20 most frequent four-character codes. Among claims with a four-character code, N39.0 accounted for `r N$c_n390$text`, hydronephrosis without a stated cause (N13.3) for `r N$c_n133$text`, unspecified cystitis (N30.9) for `r N$c_n309$text`, hydronephrosis with obstruction by a stone (N13.2) for `r N$c_n132$text` and acute pyelonephritis (N10) for `r N$c_n10$text`.
+
+```{r}
+#| label: fig-strata
+#| fig-cap: "**Patients by diagnostic group, 2015-2024.** Weighted patients, each patient assigned to the most severe group among the codes of the patient; the label shows the weighted number and the share. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.2
+f_strata()
+```
+
+```{r}
+#| label: tbl-dx4
+#| tbl-cap: "The 15 most frequent four-character codes on hospital claims"
+t_dx4()
+```
+
+*Note.* The table shows sample and weighted claims. Shares use the `r N$dx4_n$text` sample claims with a four-character code as the denominator. Names follow the WHO ICD-10, version 2019. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: tbl-table1
+#| tbl-cap: "Characteristics of the patients by service layer, and of all members of the sample"
+t_table1()
+```
+
+*Note.* Column shares describe weighted patients. The general population column covers all members of the regular sample, with no shares by diagnostic group. Denominators appear in @tbl-table1-n of the Appendix. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+### Age and sex {#sec-rq2-agesex}
+
+**Women made up `r N$f_pct$text` of the weighted patients against `r N$mem_f_pct$text` of the members, and the excess of women was largest at ages 18 to 44 years.** The weighted counts were `r N$f_wt$text` women and `r N$m_wt$text` men (@fig-sex). Women outnumbered men `r N$fm_18_44$text` to 1 at ages 18 to 44 years (`r N$f18_44_pct$text` of patients were women), `r N$fm_5_17$text` to 1 at ages 5 to 17 and `r N$fm_45_64$text` to 1 at ages 45 to 64 (@fig-agesex; companion @tbl-agesex). The sex ratio reverses in the youngest and oldest groups. Boys outnumber girls `r N$fm_0_4$text` to 1 under 5 years, and men outnumber women `r N$fm_65$text` to 1 at ages 65 years and over (`r N$m65_pct$text` of patients were men). The pattern by age fits a larger role of urinary obstruction in older men, as the share of men among patients with an upper-tract code (`r N$ut_male$text`) also suggests (@sec-cohort). H2 is supported.
+
+```{r}
+#| label: fig-sex
+#| fig-cap: "**Patients by sex, 2015-2024.** Weighted patients with known sex; the label shows the number and the share. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4
+f_sex()
+```
+
+```{r}
+#| label: fig-agesex
+#| fig-cap: "**Patients by age group and sex, 2015-2024.** Weighted patients with known age and sex; women to the right and men to the left. Companion: @tbl-agesex. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5.2
+f_agesex()
+```
+
+**Adults aged 18 to 64 years made up `r N$a_18_64$text` of the patients, children aged 5 to 17 years were under-represented, and adults aged 45 to 64 years were over-represented.** Adults aged 18 to 44 years accounted for `r N$a_18_44$text` of patients and adults aged 45 to 64 years for `r N$a_45_64$text`, while adults aged 45 to 64 years made up `r N$m_45_64$text` of members. Children aged 5 to 17 years were `r N$a_5_17$text` of the patients and `r N$m_5_17$text` of the members, a representation index of `r N$r_5_17$text`, while the index for adults aged 45 to 64 years was `r N$r_45_64$text` (@fig-age; @fig-repr). Patients aged 65 years and over made up `r N$a_65$text` of patients.
+
+```{r}
+#| label: fig-age
+#| fig-cap: "**Patients by age group, 2015-2024.** Weighted patients with known age; the label shows the share. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.2
+f_age()
+```
+
+### Place of residence {#sec-rq2-geo}
+
+**Java held `r N$island_java$text` of the patients and the three Javanese provinces with the most patients held `r N$p_3java$text`, while Maluku and Papua held `r N$island_mp$text`.** Central Java accounted for `r N$p_jateng$text` of weighted patients, West Java for `r N$p_jabar$text` and East Java for `r N$p_jatim$text` (@fig-geo-prov; companion @tbl-geo-prov). Java accounts for `r N$mem_java$text` of members, so Java has a slightly larger share of patients than of members. Maluku and Papua account for `r N$mem_mp$text` of the members and `r N$island_mp$text` of the patients (@fig-geo-island). The counts describe where patients live. Rates per member in @sec-rq8 describe how often patients are served.
+
+```{r}
+#| label: fig-geo-prov
+#| fig-cap: "**Patients by province of residence, 15 provinces with the most patients, 2015-2024.** Weighted patients with a known province; colour marks the island. Companion: @tbl-geo-prov. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 6.2
+f_geo_prov()
+```
+
+```{r}
+#| label: fig-geo-island
+#| fig-cap: "**Patients by island of residence, 2015-2024.** Weighted patients with a known island; the label shows the share. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.4
+f_geo_island()
+```
+
+## RQ3: How much care did primary care provide, and how many admitted patients had a recorded primary care contact before admission? {#sec-rq3}
+
+### Primary care contacts and service layers {#sec-rq3-layers}
+
+**Primary care contacts with a urinary tract infection code grew `r N$fkgain$text` times from 2015 to 2024, and primary care held `r N$u_fksh2024$text` of the weighted contacts of 2024.** Weighted primary care contacts numbered `r N$fk2015$text` in 2015 and `r N$fk2024$text` in 2024 (@fig-fktp-year). Weighted hospital claims outnumbered primary care contacts, with `r N$u_hosp2024$text` claims in 2024. Primary care accounted for `r N$u_fksh2015$text` of contacts in 2015, `r N$u_fksh2020$text` in 2020 and `r N$u_fksh2024$text` in 2024 (@fig-util). Between 2015 and 2024, hospital outpatient claims grew `r N$u_out_x$text` times and inpatient claims grew `r N$u_inp_x$text` times. The pandemic lowered hospital inpatient claims by `r N$u_inp_fall$text` between 2019 and 2020, hospital outpatient claims by `r N$u_out_fall$text` and primary care contacts by `r N$u_fk_fall$text`. Primary care accounts for a substantial share of contacts, as H3 expects, although hospital claims account for the larger share.
+
+```{r}
+#| label: fig-fktp-year
+#| fig-cap: "**Primary care contacts with a urinary tract infection code per year, 2015-2024.** Weighted primary care (FKTP) contacts coded N10-N13, N30 or N39 in the field FKP15. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.6
+f_fktp_year()
+```
+
+```{r}
+#| label: fig-util
+#| fig-cap: "**Contacts per year by service layer, 2015-2024.** Weighted primary care contacts, hospital outpatient claims and hospital inpatient claims with a urinary tract infection code. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5
+f_util()
+```
+
+**Unspecified codes made up `r N$fk_n39$text` of the primary care contacts, and the upper-tract codes made up `r N$fk_pyelo$text`.** The cystitis codes made up `r N$fk_cyst$text` of the contacts (@fig-fktp-dx). Of weighted patients, `r N$cov_hosp_only$text` were served in hospital only, `r N$cov_fktp_only$text` in primary care only and `r N$cov_both$text` in both layers (@fig-coverage). The weighted counts were `r N$n_wt_fktp$text` patients with a primary care contact and `r N$n_wt_hosp$text` with a hospital claim.
+
+```{r}
+#| label: fig-fktp-dx
+#| fig-cap: "**Primary care contacts by diagnostic group, 2015-2024.** Weighted primary care contacts; the group follows the code of the contact. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.2
+f_fktp_dx()
+```
+
+```{r}
+#| label: fig-coverage
+#| fig-cap: "**Patients by service layer, 2015-2024.** Weighted patients served in hospital only, in primary care only, or in both layers; the label shows the number and the share. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4
+f_coverage()
+```
+
+### Primary care contact before admission {#sec-rq3-before}
+
+**Of the `r N$inp_pts_n$text` sample patients admitted with a code, `r N$prior_n$text` (`r N$prior_pct$text`) had a recorded primary care contact for urinary tract infection before the admission, and `r N$noprior_n$text` (`r N$noprior_pct$text`) had none.** The recorded shares support H3 (@tbl-fktp-before). The share without a recorded contact is an upper bound of the share without any contact, because primary care records one diagnosis per contact, the patient may have sought care for symptoms coded differently, and care in the private sector does not appear in claims. The finding shows that most admissions arise outside the recorded primary care pathway for the infection. The missing contact record does not show that primary care failed to treat patients, because claims cannot show whether admitted patients had a lower urinary tract infection that primary care could have treated.
+
+```{r}
+#| label: tbl-fktp-before
+#| tbl-cap: "Admitted patients with and without a recorded primary care contact for urinary tract infection before admission"
+t_fktp_before()
+```
+
+*Note.* Sample patients with at least one admission coded N10-N13, N30 or N39; the contact is a primary care record with one of the codes before the first admission. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+## RQ4: How do patients use hospital care? {#sec-rq4}
+
+### Setting, stay, hospital class and ownership {#sec-rq4-care}
+
+**Most hospital claims are outpatient claims, and the inpatient share of hospital claims fell from `r N$u_inpsh2015$text` in 2015 to `r N$u_inpsh2024$text` in 2024.** Of weighted hospital claims, `r N$set_out$text` were outpatient claims and `r N$set_inp$text` were inpatient claims, while `r N$set_inp_s$text` of `r N$set_all_s$text` sample claims (`r N$set_inp_s_pct$text`) were inpatient claims (@fig-setting). The inpatient share fell because outpatient claims grew faster than inpatient claims (@fig-util). H4 is supported for the first part.
+
+```{r}
+#| label: fig-setting
+#| fig-cap: "**Hospital claims by setting, 2015-2024.** Weighted hospital claims coded N10-N13, N30 or N39. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 3.8
+f_setting()
+```
+
+**The median stay was `r N$los_med$text` days in every diagnostic group, and the stay was longer in class A hospitals than in the other classes.** The mean stay was `r N$los_pyelo$text` days in the upper-tract group, `r N$los_cyst$text` days in the cystitis group and `r N$los_n39$text` days in the unspecified group (@fig-los-grp; companion @tbl-los-grp). Class A hospitals recorded a mean stay of `r N$lc_a$text` days and a median of `r N$lc_a_med$text` days, against `r N$lc_b$text` days in class B, `r N$lc_c$text` days in class C and `r N$lc_d$text` days in class D (@fig-los-class). Class A hospitals accounted for `r N$lc_a_sh$text` of inpatient episodes (`r N$lc_a_n$text` episodes). The mean amount per admission was IDR `r N$lc_a_cost$text` million in class A and IDR `r N$lc_c_cost$text` million in class C. The claims cannot show whether the longer stay and the higher amount reflect greater patient complexity or the services hospitals provide.
+
+```{r}
+#| label: fig-los-grp
+#| fig-cap: "**Mean stay of inpatients by diagnostic group, 2015-2024.** Sample inpatient episodes with a stay of 0 to 365 days; the group follows the most severe code of the claim. Companion: @tbl-los-grp. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.4
+f_los_grp()
+```
+
+```{r}
+#| label: fig-los-class
+#| fig-cap: "**Mean stay of inpatients by hospital class, 2015-2024.** Sample inpatient episodes by class of the hospital. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.4
+f_los_class()
+```
+
+**Private hospitals billed `r N$own_priv$text` of the weighted hospital claims and public hospitals billed `r N$own_pub$text`.** Other ownership types accounted for few claims (@fig-own). The share of claims with emergency department entry was `r N$igd2015$text` in 2015, reached `r N$igd2019$text` in 2019 and was `r N$igd2024$text` in 2024 (@fig-igd). Emergency entries account for a small share of all hospital claims because most claims are outpatient claims.
+
+```{r}
+#| label: fig-own
+#| fig-cap: "**Hospital claims by ownership of the hospital, 2015-2024.** Weighted hospital claims; the group other owners is not shown. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 3.6
+f_own()
+```
+
+```{r}
+#| label: fig-igd
+#| fig-cap: "**Share of hospital claims with an entry through the emergency department, 2015-2024.** Sample hospital claims coded N10-N13, N30 or N39; the share is a marker of acute illness. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.2
+f_igd()
+```
+
+### Recurrence {#sec-rq4-recur}
+
+**One episode was recorded for `r N$rec1$text` of the sample patients, and more than one episode was recorded for `r N$rec_multi$text`.** An episode is a record separated from the previous record by more than 30 days. Two episodes were recorded for `r N$rec2$text` of the patients, three or four episodes for `r N$rec34$text`, and five or more episodes for `r N$rec5$text` (`r N$rec5_n$text` sample patients) (@fig-recur). Recurrence is common in urinary tract infection [@foxman2014; @flores2015]. Claims capture recurrences that reach JKN within ten years.
+
+```{r}
+#| label: fig-recur
+#| fig-cap: "**Number of episodes per patient, 2015-2024.** Sample patients; an episode is separated from the previous one by a gap of more than 30 days. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.2
+f_recur()
+```
+
+### Referral {#sec-rq4-referral}
+
+**The share of hospital claims with a referral number from primary care rose to `r N$rr2019$text` in 2019 and was `r N$rr2024$text` in 2024, and the number appears in the data from 2018.** The share was `r N$rr2017$text` in 2017 and `r N$rr2018$text` in 2018, so the field was not filled in the first years, and the first years are not comparable (@fig-refrate). Outpatient claims passed the gate of primary care much more often than inpatient claims: `r N$gate_out2019$text` of outpatient episodes carried a referral number in 2019 and `r N$gate_out2024$text` in 2024, against `r N$gate_inp2018$text` of inpatient episodes in 2018 and `r N$gate_inp2024$text` in 2024 (`r N$gate_inp_g2024$text` of `r N$gate_inp_n2024$text` sample episodes) (@fig-gate; companion @tbl-gate). H4 is supported. Acutely ill patients may reach hospital without a referral number through the emergency department or by direct admission. Claims cannot show how many admitted patients had been seen in primary care without a referral number.
+
+```{r}
+#| label: fig-refrate
+#| fig-cap: "**Share of hospital claims with a referral number from primary care, 2015-2024.** Sample hospital claims; the referral field (FKP02) is not filled in the first years. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.2
+f_refrate()
+```
+
+```{r}
+#| label: fig-gate
+#| fig-cap: "**Hospital episodes with a referral link from primary care by setting, 2015-2024.** Share of sample episodes that carry an FKP02 referral number, for outpatient and inpatient care; the numbers of 2015 to 2017 reflect an empty field. Companion: @tbl-gate. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; values from an earlier calculation of the same data, not recomputed for this report."
+#| fig-width: 8
+#| fig-height: 4.6
+f_gate()
+```
+
+**Hospitals were the referrer in `r N$ref_hosp$text` of the inpatient claims with a recorded referral, and the referral almost always stayed in the district of the patient.** Records listed primary care facilities (Puskesmas, primary clinics and general practitioners) as referrers in `r N$ref_primary$text` of the `r N$ref_n$text` inpatient claims with referral information (@fig-reftype). Of the same claims, `r N$rg_same$text` stayed in the same district or city, `r N$rg_cross_kab$text` crossed a district boundary within the province and `r N$rg_cross_prov$text` crossed a province boundary (@fig-refgeo). Of the `r N$mf_tot$text` sample members with complete data, `r N$mf_prov$text` were registered with a facility in the province of residence and `r N$mf_kab$text` in the district or city of residence, and the share in the district was lowest in DKI Jakarta (`r N$mf_jkt$text`) (@fig-mfgeo).
+
+```{r}
+#| label: fig-reftype
+#| fig-cap: "**Type of the referring facility for inpatient claims, 2015-2024.** Sample inpatient claims with a recorded referrer; the eight most frequent types. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.2
+f_reftype()
+```
+
+```{r}
+#| label: fig-refgeo
+#| fig-cap: "**Geography of the referral for inpatient claims, 2015-2024.** Sample inpatient claims with referral-origin information, by whether the referral stays in the district or city, crosses a district boundary within the province or crosses a province boundary. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 3.8
+f_refgeo()
+```
+
+```{r}
+#| label: fig-mfgeo
+#| fig-cap: "**Members registered with a facility in the district or city of residence, by province, 2015-2024.** Share of sample patients; the 20 provinces with the highest share. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 6
+f_mfgeo()
+```
+
+## RQ5: How many patients die, in hospital and in the cohort, and which patients? {#sec-rq5}
+
+### Death in hospital {#sec-rq5-hosp}
+
+**The sample recorded `r N$cfr_d$text` deaths in hospital among `r N$cfr_n$text` inpatient episodes, `r N$cfr$text` per 100 episodes, and the ratio rises with age.** The ratio was `r N$cfr_u18$text` per 100 episodes under 18 years, `r N$cfr_18_44$text` at ages 18 to 44, `r N$cfr_45_64$text` at ages 45 to 64 and `r N$cfr_65$text` at ages 65 years and over, `r N$cfr_ratio_65$text` times the ratio at ages 18 to 44 (@fig-cfr-age). At ages 65 and over, the sample recorded `r N$cfr_65_d$text` deaths among `r N$cfr_65_n$text` episodes. The ratio was `r N$cfr_n39$text` per 100 episodes in the unspecified group (`r N$cfr_n39_d$text` deaths), `r N$cfr_pyelo$text` in the upper-tract group and `r N$cfr_cyst$text` in the cystitis group (@fig-cfr-grp). The unspecified group has the highest ratio. Claims cannot show why, because the group is mixed and the code can accompany severe illness such as sepsis. H5 is supported for the ratio by age. Deaths outside hospital are not recorded, so the ratio is a lower bound.
+
+```{r}
+#| label: fig-cfr-age
+#| fig-cap: "**Deaths in hospital per 100 inpatient episodes by age group, 2015-2024.** Sample inpatient episodes; death recorded at discharge (FKL14 = 3). Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4
+f_cfr_age()
+```
+
+```{r}
+#| label: fig-cfr-grp
+#| fig-cap: "**Deaths in hospital per 100 inpatient episodes by diagnostic group, 2015-2024.** Sample inpatient episodes; the group follows the most severe code of the claim. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4
+f_cfr_grp()
+```
+
+### Death in the cohort {#sec-rq5-cohort}
+
+**Of the `r N$mort_n$text` sample patients, `r N$mort_d$text` (`r N$mort_pct$text`) have a recorded year of death, and the share was `r N$mort_pyelo$text` among patients with an upper-tract code and `r N$mort_low$text` among the other patients.** The upper-tract group had `r N$mort_pyelo_d$text` deaths among `r N$mort_pyelo_n$text` patients, while the other patients had `r N$mort_low_d$text` deaths among `r N$mort_low_n$text` patients (@fig-mort-grp). The comparison is crude. The groups differ in age and time under observation. Member records give the year of death from any cause and leave the cause of death unrecorded. The weighted deaths per year rose from `r N$md_2017$text` in 2017 (`r N$md_raw_2017$text` in the sample) to `r N$md_2024$text` in 2024 (`r N$md_raw_2024$text` in the sample) (@fig-mort-year). The rise follows cohort growth. The data include years of death from `r N$md_first$text` to 2024.
+
+```{r}
+#| label: fig-mort-grp
+#| fig-cap: "**Deaths per 100 patients with an upper-tract code and with another code, 2015-2024.** Sample patients; death from any cause by the year of death in the member file. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4
+f_mort_grp()
+```
+
+```{r}
+#| label: fig-mort-year
+#| fig-cap: "**Deaths of cohort patients by year of death, 2015-2024.** Weighted patients with a recorded year of death; death from any cause. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.2
+f_mort_year()
+```
+
+## RQ6: Which other conditions accompany urinary tract infection in hospital claims? {#sec-rq6}
+
+**Hypertension, urinary tract stones and diabetes were the most frequent coexisting conditions among the `r N$hosp_n$text` sample patients with a hospital claim.** Hypertension was recorded for `r N$co_ht$text` of the patients (`r N$co_ht_n$text` patients), stones for `r N$co_stone$text` and diabetes for `r N$co_dm$text` (@fig-comorbid; companion @tbl-comorbid). Anaemia (`r N$co_anaemia$text`), pregnancy-related conditions (`r N$co_preg$text`), chronic kidney disease (`r N$co_ckd$text`) and prostatic enlargement (`r N$co_bph$text`) followed, and sepsis was recorded for `r N$co_sepsis$text` of the patients (`r N$co_sepsis_n$text` patients). H6 is supported. The shares use `r N$hosp_n$text` patients with a hospital claim as the denominator because only hospital claims carry the diagnosis fields used.
+
+```{r}
+#| label: fig-comorbid
+#| fig-cap: "**Coexisting conditions among patients with a hospital claim, 2015-2024.** Sample patients with the condition recorded in the principal or secondary diagnosis field of a hospital claim; the label shows the share of all patients with a hospital claim. Companion: @tbl-comorbid. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.6
+f_comorbid()
+```
+
+**Of the patients with a hospital claim, `r N$cc_any$text` had at least one of five conditions, and `r N$cc3$text` had three or more.** The five conditions are diabetes, hypertension, chronic kidney disease, stones and prostatic enlargement. No condition was recorded for `r N$cc0$text` of the patients, one condition for `r N$cc1$text` and two conditions for `r N$cc2$text` (@fig-comorbid-count; companion @tbl-comorbid-count). The analysis uses only hospital diagnoses to identify the conditions, so the shares are likely too low. Patient-level flags based on hospital diagnoses give the number of conditions per patient.
+
+```{r}
+#| label: fig-comorbid-count
+#| fig-cap: "**Number of coexisting conditions per patient with a hospital claim, 2015-2024.** Sample patients; five conditions counted (diabetes, hypertension, chronic kidney disease, stones, prostatic enlargement); a missing diagnosis field is not counted as a condition. Companion: @tbl-comorbid-count. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 3.8
+f_comorbid_count()
+```
+
+## RQ7: What does hospital care cost JKN, and how is the amount spread? {#sec-rq7}
+
+### The amount per year {#sec-rq7-year}
+
+**The verified amount of hospital claims rose from IDR `r N$c2015$text` billion in 2015 to IDR `r N$c2024$text` billion in 2024, and the amount of the ten years is IDR `r N$c_total$text` billion.** The amount was IDR `r N$c2019$text` billion in 2019 and IDR `r N$c2021$text` billion in 2021, so the 2024 amount was `r N$cx1524$text` times the 2015 amount and `r N$cx1924$text` times the 2019 amount (@fig-cost-year; companion @tbl-cost-year). The amount rose by `r N$c_gain2224$text` between 2022 and 2024. The rise in the amount follows the rise in claim numbers (`r N$cl2015$text` sample claims in 2015 and `r N$cl2024$text` in 2024), even as the mean amount per claim fell from IDR `r N$mean2015$text` million in 2015 to IDR `r N$mean2019$text` million in 2019 and was IDR `r N$mean2024$text` million in 2024 (@fig-cost-meanmed). The median amount per claim fell from IDR `r N$med2015$text` in 2015 to IDR `r N$med2017$text` in 2017, IDR `r N$med2019$text` in 2019 and IDR `r N$med2024$text` in 2024. The fall in the median coincides with growth in outpatient claims. Outpatient claims are cheaper than inpatient claims. Claims from 2015 and 2016 were identified through other diagnosis fields (@sec-checks).
+
+```{r}
+#| label: fig-cost-year
+#| fig-cap: "**Verified amount of hospital claims per year, 2015-2024.** Billion rupiah (IDR), FKL48, weighted to the national level, hospital claims coded N10-N13, N30 or N39. Companion: @tbl-cost-year. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5
+f_cost_year()
+```
+
+```{r}
+#| label: fig-cost-meanmed
+#| fig-cap: "**Mean and median amount per hospital claim, 2015-2024.** Million rupiah per claim, FKL48. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.4
+f_cost_meanmed()
+```
+
+### The amount by setting and diagnostic group {#sec-rq7-setting}
+
+**Inpatient claims carried `r N$c_inp_sh$text` of the amount, and the inpatient claims with an upper-tract code carried `r N$cs_pyelo_sh$text`.** The amount was IDR `r N$cs_pyelo$text` billion for inpatient claims with an upper-tract code, IDR `r N$cs_inp_other$text` billion for other inpatient claims (N30 and N39) and IDR `r N$cs_out$text` billion for outpatient claims (`r N$cs_out_sh$text` of the amount) (@fig-cost-setting). The mean amount per claim was IDR `r N$cs_pyelo_mean$text` million for an inpatient upper-tract claim (`r N$cs_pyelo_n$text` claims), IDR `r N$cs_inp_other_mean$text` million for another inpatient claim and IDR `r N$cs_out_mean$text` thousand for an outpatient claim (`r N$cs_out_n$text` claims). In 2024, inpatient claims accounted for IDR `r N$c24_inp$text` billion, `r N$c24_inp_sh$text` of the annual amount, at a mean of IDR `r N$c24_inp_mean$text` million per claim. H7 is supported for the first part. The upper-tract group accounted for `r N$cg_pyelo$text` of the amount, the unspecified group for `r N$cg_n39$text` and the cystitis group for `r N$cg_cyst$text`, with mean amounts per claim of IDR `r N$cg_pyelo_mean$text` million, IDR `r N$cg_n39_mean$text` million and IDR `r N$cg_cyst_mean$text` million, respectively (@fig-cost-grp).
+
+```{r}
+#| label: fig-cost-setting
+#| fig-cap: "**Verified amount by setting, 2015-2024.** Billion rupiah, FKL48, weighted; inpatient claims split into claims with an upper-tract code and other claims. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.2
+f_cost_setting()
+```
+
+```{r}
+#| label: fig-cost-grp
+#| fig-cap: "**Verified amount by diagnostic group, 2015-2024.** Billion rupiah, FKL48, weighted; the group follows the most severe code of the claim. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4
+f_cost_grp()
+```
+
+### Payment groups and concentration {#sec-rq7-cbg}
+
+**Procedures and dialysis dominate the payment groups with the highest amount, so a large part of the amount paid on claims with a urinary tract code may not be the cost of treating an infection.** Minor urethral and transurethral procedures carried IDR `r N$cbg1$text` billion (`r N$cbg1_sh$text` of the ten-year amount), minor kidney and urinary tract infections IDR `r N$cbg2$text` billion, minor upper urinary tract procedures IDR `r N$cbg3$text` billion and dialysis procedures IDR `r N$cbg4$text` billion (@fig-cbg; companion @tbl-cbg). The 12 groups with the highest amount carried `r N$cbg12_sh$text` of the amount. The group of other minor chronic diseases has the most claims (`r N$cbg_cheap_n$text` sample claims) and carries `r N$cbg_cheap_sh$text` of the amount. Long-term mechanical ventilation without tracheostomy had `r N$cbg_vent_n$text` claims, averaging IDR `r N$cbg_vent$text` million.
+
+```{r}
+#| label: fig-cbg
+#| fig-cap: "**The 12 INA-CBG payment groups with the highest amount on hospital claims, 2015-2024.** Billion rupiah, FKL48, weighted; group names are shortened to 42 characters. Companion: @tbl-cbg. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5.4
+f_cbg()
+```
+
+**A small share of the patients carries a large share of the amount.** The top 1% of patients by cost accounted for `r N$par1$text` of the amount, the top 5% for `r N$par5$text`, the top 10% for `r N$par10$text` and the top 20% for `r N$par20$text` (@fig-pareto).
+
+```{r}
+#| label: fig-pareto
+#| fig-cap: "**Concentration of the amount among patients, 2015-2024.** Share of the verified amount (FKL48) carried by the patients with the highest total amount. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4
+f_pareto()
+```
+
+### Unit cost {#sec-rq7-unit}
+
+**An inpatient claim with an upper-tract code costs about `r N$uc_ratio$text` times an outpatient claim with the same code.** The mean amount per inpatient claim was IDR `r N$uc_pyelo_inp$text` million for the upper-tract group, IDR `r N$uc_n39_inp$text` million for the unspecified group and IDR `r N$uc_cyst_inp$text` million for the cystitis group, and the upper-tract group’s 90th percentile was IDR `r N$uc_pyelo_p90$text` million (@fig-unit; companion @tbl-unit). The mean amount per outpatient claim was IDR `r N$uc_pyelo_out$text` thousand for the upper-tract group and IDR `r N$uc_n39_out$text` thousand for the unspecified group. The upper-tract group holds obstruction and stones, so the higher amount reflects procedures as well as infection (@sec-cohort).
+
+```{r}
+#| label: fig-unit
+#| fig-cap: "**Mean amount per inpatient claim by diagnostic group, 2015-2024.** Million rupiah per claim, FKL48. Companion: @tbl-unit. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; values from an earlier calculation of the same data, not recomputed for this report."
+#| fig-width: 8
+#| fig-height: 4.2
+f_unit()
+```
+
+## RQ8: Is use equal across sex, membership segment and province? {#sec-rq8}
+
+### Sex and membership segment {#sec-rq8-segment}
+
+**The cumulative served rate was `r N$sr_f$text` per 1,000 members among women and `r N$sr_m$text` among men, `r N$sr_ratio$text` times higher among women.** For each sex, the rate counts weighted patients from 2015 to 2024 per 1,000 weighted members (@fig-sex-rate; companion @tbl-sex-rate).
+
+```{r}
+#| label: fig-sex-rate
+#| fig-cap: "**Cumulative served rate by sex, 2015-2024.** Weighted patients per 1,000 weighted members of the sex. Companion: @tbl-sex-rate. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 3.6
+f_sex_rate()
+```
+
+**Informal self-paying members and formal-sector employees were served much more often than members subsidised from the central or the regional budget.** The cumulative served rate was `r N$seg_pbpu$text` per 1,000 members among PBPU members, `r N$seg_ppu$text` among PPU members, `r N$seg_bp$text` among non-workers, `r N$seg_apbn$text` among PBI APBN members and `r N$seg_apbd$text` among PBI APBD members (@fig-seg-rate). PPU members were `r N$seg_ratio$text` times as likely to be served as PBI APBN members, and PBPU members were `r N$seg_ratio_pbpu$text` times as likely as PBI APBD members. PPU members accounted for `r N$pt_ppu$text` of patients and `r N$mem_ppu$text` of members (representation index `r N$r_ppu$text`), PBI APBN members for `r N$pt_apbn$text` of patients and `r N$mem_apbn$text` of members (`r N$r_apbn$text`), and PBI APBD members for `r N$pt_apbd$text` of patients and `r N$mem_apbd$text` of members (`r N$r_apbd$text`) (@fig-repr). Class 3 ward entitlement covered `r N$pt_cls3$text` of patients and `r N$mem_cls3$text` of members. Claims cannot separate lower need from lower access in the subsidised segments, so the rates describe use. H7 is supported for the second part.
+
+```{r}
+#| label: fig-seg-rate
+#| fig-cap: "**Cumulative served rate by membership segment, 2015-2024.** Weighted patients per 1,000 weighted members of the segment; colour marks subsidised (PBI) and other members. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.2
+f_seg_rate()
+```
+
+```{r}
+#| label: fig-repr
+#| fig-cap: "**Representation index of patients against members by sex, age group and segment, 2015-2024.** Share of the group among patients divided by the share among members; a value above 1 marks a group with more patients than members. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5.4
+f_repr()
+```
+
+### Province and island {#sec-rq8-province}
+
+**The cumulative served rate per 100,000 members ranged from `r N$pr_min$text` in Papua to `r N$pr_max$text` in DI Yogyakarta, `r N$pr_ratio$text` times higher in the highest province.** Rates were next highest in Sulawesi Utara (`r N$pr_2$text`) and Bali (`r N$pr_3$text`) and, after Papua, lowest in Maluku (`r N$pr_maluku$text`) and Sumatera Selatan (`r N$pr_sumsel$text`) (@fig-prov-rate; companion @tbl-prov-rate). The rate was `r N$pr_jateng$text` in Jawa Tengah, `r N$pr_jatim$text` in Jawa Timur and `r N$pr_jabar$text` in Jawa Barat. By island, the rate was `r N$si_sul$text` in Sulawesi, `r N$si_bali$text` in Bali and Nusa Tenggara, `r N$si_java$text` in Java, `r N$si_sumatra$text` in Sumatra and `r N$si_mp$text` in Maluku and Papua. The `r N$desert_n$text` of `r N$desert_all$text` provinces with the lowest rates, the bottom quartile, include Papua, Maluku, Papua Barat and six provinces of Sumatra and Kalimantan, and the lowest rate is `r N$desert_max_ratio$text` times lower than the highest (@fig-deserts; companion @tbl-deserts). A low rate can reflect barriers to care, lower need or incomplete recording, and claims cannot separate the explanations.
+
+```{r}
+#| label: fig-prov-rate
+#| fig-cap: "**Cumulative served rate by province, 20 provinces with the highest rate, 2015-2024.** Weighted patients per 100,000 weighted members of the province; colour marks the island. Companion: @tbl-prov-rate. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 6.2
+f_prov_rate()
+```
+
+```{r}
+#| label: fig-deserts
+#| fig-cap: "**The 12 provinces with the lowest cumulative served rate, 2015-2024.** Patients per 1,000 provincial members; the label shows the rate and the ratio of the highest province to the province. Companion: @tbl-deserts. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5.6
+f_deserts()
+```
+
+### Socioeconomic gradient and concentration {#sec-rq8-gradient}
+
+**The share of patients ever admitted differed by segment, from `r N$ses_ppu$text` among PPU members to `r N$ses_bp$text` among non-workers, and the association is statistically significant but weak.** The share was `r N$ses_apbd$text` among PBI APBD members, `r N$ses_pbpu$text` among PBPU members and `r N$ses_apbn$text` among PBI APBN members (@fig-ses; companion @tbl-ses). The chi-square for membership segment and ever-admitted status was `r N$ses_chi$text` with `r N$ses_df$text` degrees of freedom, p below 0.001, and a Cramér's V of `r N$ses_v$text`. With membership segment as the proxy for socioeconomic position, the concentration index was `r N$ci_vis$text` for visits, `r N$ci_inp$text` for ever being admitted and `r N$ci_pyelo$text` for an upper-tract code (@fig-ci; companion @tbl-ci). Values near zero show little inequality in use among patients who are already served. Differences in served rates are more marked across segments and provinces.
+
+```{r}
+#| label: fig-ses
+#| fig-cap: "**Share of patients ever admitted by membership segment, 2015-2024.** Weighted share of patients with at least one inpatient claim; the segment is a proxy for socioeconomic position and not household wealth. Companion: @tbl-ses. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.2
+f_ses()
+```
+
+```{r}
+#| label: fig-ci
+#| fig-cap: "**Concentration index of use by membership segment, 2015-2024.** The segments are ranked from PBI APBN, PBI APBD, PBPU, PPU to non-workers as a proxy for socioeconomic position; a value above 0 marks use concentrated in the better-off segments, and a value below 0 marks use concentrated in the poorer segments. Companion: @tbl-ci. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; values from an earlier calculation of the same data, not recomputed for this report."
+#| fig-width: 8
+#| fig-height: 4
+f_ci()
+```
+
+**After standardisation to the age structure of Indonesia in 2020, PPU members had the highest burden ratio (`r N$as_ppu$text`) and non-workers the lowest (`r N$as_bp$text`).** The burden ratios were `r N$as_apbd$text` for PBI APBD members, `r N$as_apbn$text` for PBI APBN members and `r N$as_pbpu$text` for PBPU members (@fig-agestd; companion @tbl-agestd). A ratio above 1 marks a segment whose age composition is older or heavier than the composition of the cohort, and the ratio is an index and not an absolute rate.
+
+```{r}
+#| label: fig-agestd
+#| fig-cap: "**Age-standardised burden ratio by membership segment, 2015-2024.** Ratio of the age composition of the patients of each segment to the composition of the cohort, standardised to the population of Indonesia in 2020; the cohort equals 1. Companion: @tbl-agestd. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; values from an earlier calculation of the same data, not recomputed for this report."
+#| fig-width: 8
+#| fig-height: 4.2
+f_agestd()
+```

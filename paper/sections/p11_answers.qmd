@@ -1,0 +1,17 @@
+# Answers to the research questions {#sec-answers}
+
+**RQ1: The weighted number of patients rose from `r N$y2015$text` to `r N$y2024$text` per year, with a fall in 2020 and 2021, and the number of admissions rose faster than the number of patients.** The rate per 100,000 members was `r N$rate2015$text` in 2015, `r N$rate2019$text` in 2019 and `r N$rate2024$text` in 2024. Admissions numbered `r N$ad2015$text` in 2015 and `r N$ad2024$text` in 2024. In 2024, `r N$new2024$text` patients had a first record in the year, and counts in the first years overstate the number of new patients.
+
+**RQ2: Unspecified codes made up `r N$g_n39$text` of the patients, women made up `r N$f_pct$text`, and Java held `r N$island_java$text` of the patients.** Adults aged 18 to 64 years made up `r N$a_18_64$text` of the patients. The ratio of women to men was `r N$fm_18_44$text` to 1 at ages 18 to 44 years and below 1 at ages 65 years and over. Men made up `r N$ut_male$text` of the patients with an upper-tract code.
+
+**RQ3: Primary care held `r N$u_fksh2024$text` of the contacts in 2024, and `r N$noprior_pct$text` of the admitted patients had no recorded primary care contact for the infection.** Primary care contacts grew `r N$fkgain$text` times from 2015 to 2024. The share without a recorded primary care contact is an upper bound.
+
+**RQ4: Most hospital claims were outpatient claims, the median stay was `r N$los_med$text` days, and a referral number from primary care was rare on inpatient claims.** Inpatient claims represented `r N$set_inp$text` of weighted hospital claims. The mean stay was `r N$lc_a$text` days in class A hospitals and ranged from `r N$lc_d$text` to `r N$lc_b$text` days in other classes. Records showed one episode for `r N$rec1$text` of the patients. In 2024, `r N$gate_out2024$text` of outpatient episodes and `r N$gate_inp2024$text` of inpatient episodes had a recorded referral number.
+
+**RQ5: Death in hospital was uncommon and rose with age, and the mortality of patients with an upper-tract code was higher.** The sample recorded `r N$cfr_d$text` deaths among `r N$cfr_n$text` inpatient episodes, or `r N$cfr$text` per 100 inpatient episodes. The ratio was `r N$cfr_65$text` at ages 65 years and over. Death in the cohort was recorded for `r N$mort_pyelo$text` of patients with an upper-tract code and `r N$mort_low$text` of other patients.
+
+**RQ6: Hypertension, stones and diabetes were the most frequent coexisting conditions.** Claims recorded hypertension for `r N$co_ht$text` of the patients with a hospital claim, stones for `r N$co_stone$text` and diabetes for `r N$co_dm$text`. Claims recorded at least one of five conditions for `r N$cc_any$text` of the patients.
+
+**RQ7: Hospital claims cost IDR `r N$c2024$text` billion in 2024, and inpatient claims carried `r N$c_inp_sh$text` of the amount over the ten years.** The ten-year amount totalled IDR `r N$c_total$text` billion. The top 10% of patients accounted for `r N$par10$text` of the amount, and procedures and dialysis dominated the payment groups with the highest amount.
+
+**RQ8: Use was unequal across sex, segment and province.** The served rate per 1,000 was `r N$sr_f$text` among women versus `r N$sr_m$text` among men, and `r N$seg_ppu$text` among formal-sector employees versus `r N$seg_apbn$text` among members subsidised from the central budget. The rate per 100,000 members ranged from `r N$pr_min$text` in Papua to `r N$pr_max$text` in DI Yogyakarta. The rates describe use and not need.

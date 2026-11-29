@@ -1,0 +1,43 @@
+# Methods {#sec-methods}
+
+## Units, weights and denominators {#sec-units}
+
+**Every exhibit specifies one unit (patients, claims, contacts or inpatient episodes).** The analysis counts each patient once for the period or once for the year. Each hospital record counts as one claim and each primary care record as one contact. An inpatient episode is an inpatient claim. Weighted counts project the sample to all JKN members by multiplying each record by the assigned PSTV15 weight. Unweighted sample counts appear beside weighted counts to show how many records support each figure. The ratio of deaths to inpatient episodes uses unweighted sample counts.
+
+## Outcomes {#sec-outcomes}
+
+**The analysis describes eight outcomes, one for each research question.** The outcomes cover weighted patients per year, per 100,000 members and in a first year of contact. The analysis describes patients by diagnostic group, age, sex and residence and measures primary care contacts and primary care contact before admission. Other outcomes cover hospital setting, stay, hospital class, ownership, emergency admission, recurrence and referral. The remaining outcomes cover death in hospital, death in the cohort, coexisting conditions in hospital diagnoses, the verified amount and served rates by sex, segment and province. The analysis reports descriptive figures. One test compares the share of patients ever admitted across membership segments. The analysis leaves other comparisons untested because sample weights and the clustering of claims within patients and hospitals would make confidence intervals from a simple test too narrow.
+
+## Cost {#sec-cost}
+
+**The cost measure is the verified amount of the hospital claim (FKL48), shown in IDR and in billions of IDR.** Multiplying the sample amount by the weight gives the weighted amount, a national projection. Capitation funds primary care, so a primary care contact carries no amount. The cost tables cover hospital claims with a code from the case definition. When a claim also covers treatment for another condition, the analysis does not allocate the claim amount to the urinary tract infection.
+
+## Served rates and equity measures {#sec-rates}
+
+**A served rate is the number of weighted patients served divided by the weighted members of the same group.** The annual rate per 100,000 members divides each year’s weighted patients by the corresponding membership total from the national social security council. Cumulative rates by sex, segment, island and province divide weighted patients from 2015 to 2024 by weighted members in the member file. Ten-year cumulative rates do not measure annual incidence. A served rate describes care use and cannot establish need. The representation index divides a group's share among patients by the group's share among members. A value above 1 marks a group with a larger share among patients than among members. The concentration index ranks membership segments from the poorest to the richest. The concentration index uses membership segment as a proxy for socioeconomic position because claims lack household wealth data. A value above 0 marks use concentrated in the better-off segments [@wagstaff1991]. The age-standardised ratio compares the age composition of patients in each segment with the age composition of the cohort, standardised to the population of Indonesia in 2020.
+
+## Inference and assumptions {#sec-assumptions}
+
+**The analysis is descriptive, and every figure is an association in claims and not a cause.** @tbl-assumptions lists the assumptions needed to interpret the figures.
+
+```{r}
+#| label: tbl-assumptions
+#| tbl-cap: "Assumptions of the analysis, the reason for each and the effect if the assumption is wrong"
+tab(data.frame(
+  Assumption = c("The codes N10-N13, N30 and N39 identify patients with urinary tract infection", "The weights project the sample to JKN members",
+                 "The sample describes members who use care", "The discharge outcome identifies death in hospital",
+                 "The age at the record comes from the date of birth in the member file", "A prior contact is recorded when primary care codes the infection"),
+  Reason = c("The codes are the ICD-10 codes of the urinary tract infections and of nearby diseases of the kidney and the urinary system, and no laboratory result is in the sample",
+             "The sample is a 1% household sample with a weight for each record",
+             "The sample draws households and does not draw hospitals",
+             "FKL14 = 3 is the death code in the claim",
+             "The member file is the authoritative source for the date of birth",
+             "Primary care records one diagnosis per contact in the field FKP15"),
+  `Effect if the assumption is wrong` = c("Counts include obstruction, incontinence and other disorders, and exclude infection coded in other ways (@sec-cohort)",
+             "Weighted counts and rates are biased, and the member file total exceeds the population (@sec-checks)",
+             "Hospital-level analysis is not possible, and small groups have few records",
+             "Deaths outside hospital are missed, so the ratio of deaths is a lower bound",
+             "Age groups misclassify a few patients near the limits",
+             "The share of admitted patients without a prior contact is too high"),
+  check.names = FALSE))
+```

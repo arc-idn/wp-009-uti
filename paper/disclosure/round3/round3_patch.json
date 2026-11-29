@@ -1,0 +1,172 @@
+{
+"paper": 9,
+"figures": 50,
+"figure_edits": {
+"21": [
+[
+" #3D7F86;' />\n<rect x='68.90' y='139.77' width='",
+"' height='49.55' style='stroke-width: 1.16; stro",
+"268.919",
+128
+],
+[
+"st='spacingAndGlyphs'>6,093,982</text>\n<text x='",
+"' y='167.81' style='font-size: 9.10px;fill: #1F5",
+"339.85",
+128
+],
+[
+"ze: 9.10px;fill: #1F5E6B; font-family: \"Arial\";'",
+"</text>\n<polyline points='45.61,224.02 45.61,5.9",
+">4,221,225",
+128
+],
+[
+"tyle='font-size: 11.00px; font-family: \"Arial\";'",
+"</text>\n<text x='40.23' y='69.38' text-anchor='e",
+">Public or other",
+128
+]
+],
+"24": [
+[
+"/>\n<polyline points='60.91,255.34 113.52,255.34 ",
+"218.74,144.96 271.35,76.84 323.96,61.75 376.57,5",
+"' style='stroke-width: 2.13; stroke: #1F5E6B; stroke-linecap: butt;' />\n<polyline points='",
+128
+],
+[
+"stroke-width: 0.77; stroke: #8F3B17; fill: #8F3B17;' />\n<circle cx='113.52' cy='255.34' r='2.95' style='stroke-width: 0.77; stroke: #8F3B17; fill: #8F3B17;' />\n",
+"<circle cx='218.74' cy='144.96' r='2.95' style='stroke-width: 0.77; stroke: #8F3B17; fill: #8F3B17;' />\n<circle cx='271.35' cy='76.84' r='2.95' style='stroke-wi",
+"",
+256
+],
+[
+"h: 0.77; stroke: #8F3B17; fill: #8F3B17;' />\n<circle cx='481.78' cy='82.87' r='2.95' style='stroke-width: 0.77; stroke: #8F3B17; fill: #8F3B17;' />\n<circle cx='534.39' cy='78.13' r='2.95' style='stroke-width: 0.77; stroke: #8F3B17; fill: #8F3B17;' />\n<text x='60.91' y='250.02' text-anchor='middle' style='font-size: 8.25px;fill: #1F5E6B; font-family: \"Arial\";' textLength='11.92px' lengthAdjust='spacingAndGlyphs'>0%</text>\n<text x='113.52' y='250.02' text-anchor='middle' style='font-size: 8.25px;fill: #1F5E6B; font-family: \"Arial\";' textLength='11.92px' lengthAdjust='spacingAndGlyphs'>0%</text>\n",
+"<text x='218.74' y='139.64' text-anchor='middle' style='font-size: 8.25px;fill: #1F5E6B; font-family: \"Arial\";' textLength='23.41px' lengthAdjust='spacingAndGlyphs'>25.6%</text>\n<text x='271.35' y='71.52' text-anchor='middle' style='font-size: 8.25px;fill: #1F5E6B; font-family: \"Arial\";' textLength='23.41px' lengthAdjust='spacingAndGlyphs'>41.4%</text>\n<text x='323.96' y='56.43' text-anchor='middle' style='font-size: 8.25px;fill: #1F5E6B; font-family: \"Arial\";' textLength='23.41px' lengthAdjust='spacingAndGlyphs'>44.9%</text>\n<text x='376.57' y='52.11' text-anchor='middle' style='font-size: 8.",
+"",
+512
+]
+],
+"25": [
+[
+"/>\n<polyline points='60.91,250.28 113.52,250.28 ",
+"218.74,244.37 271.35,247.03 323.96,243.19 376.57",
+"' style='stroke-width: 2.13; stroke: #8F3B17; stroke-linecap: butt;' />\n<polyline points='",
+128
+],
+[
+"stroke-width: 0.77; stroke: #8F3B17; fill: #8F3B17;' />\n<circle cx='113.52' cy='250.28' r='2.73' style='stroke-width: 0.77; stroke: #3D7F86; fill: #3D7F86;' />\n",
+"<circle cx='166.13' cy='248.51' r='2.73' style='stroke-width: 0.77; stroke: #3D7F86; fill: #3D7F86;' />\n<circle cx='218.74' cy='244.37' r='2.73' style='stroke-w",
+"",
+256
+],
+[
+"nt-family: \"Arial\";' textLength='4.11px' lengthAdjust='spacingAndGlyphs'>0</text>\n<text x='60.91' y='246.57' text-anchor='middle' style='font-size: 7.40px;fill: #1F5E6B; font-family: \"Arial\";' textLength='4.11px' lengthAdjust='spacingAndGlyphs'>0</text>\n<text x='113.52' y='246.57' text-anchor='middle' style='font-size: 7.40px;fill: #1F5E6B; font-family: \"Arial\";' textLength='4.11px' lengthAdjust='spacingAndGlyphs'>0</text>\n<text x='113.52' y='246.57' text-anchor='middle' style='font-size: 7.40px;fill: #1F5E6B; font-family: \"Arial\";' textLength='4.11px' lengthAdjust='spacingAndGlyphs'>0</text>\n",
+"<text x='166.13' y='244.80' text-anchor='middle' style='font-size: 7.40px;fill: #1F5E6B; font-family: \"Arial\";' textLength='4.11px' lengthAdjust='spacingAndGlyphs'>1</text>\n<text x='218.74' y='240.66' text-anchor='middle' style='font-size: 7.40px;fill: #1F5E6B; font-family: \"Arial\";' textLength='4.11px' lengthAdjust='spacingAndGlyphs'>2</text>\n<text x='218.74' y='133.42' text-anchor='middle' style='font-size: 7.40px;fill: #1F5E6B; font-family: \"Arial\";' textLength='8.22px' lengthAdjust='spacingAndGlyphs'>38</text>\n<text x='271.35' y='243.32' text-anchor='middle' style='font-size: 7.40px;fill: ",
+"",
+512
+]
+],
+"26": [
+[
+"#1F5E6B;' />\n<rect x='128.47' y='160.91' width='",
+"' height='23.95' style='stroke-width: 1.16; stro",
+"3.997",
+128
+],
+[
+"utt; stroke-linejoin: miter; fill: #6B5B95;' />\n",
+"<text x='477.62' y='30.80' style='font-size: 8.5",
+"",
+1024
+],
+[
+"hAdjust='spacingAndGlyphs'>3.7%</text>\n<text x='",
+"' y='175.94' style='font-size: 8.54px;fill: #1F5",
+"134.42",
+128
+],
+[
+"ze: 8.54px;fill: #1F5E6B; font-family: \"Arial\";'",
+"<polyline points='108.01,267.22 108.01,5.98 ' st",
+">0.9%</text>\n",
+1024
+],
+[
+"stroke-width: 0.75; stroke-linecap: square;' />\n",
+"<text x='102.63' y='176.82' text-anchor='end' st",
+"",
+1024
+],
+[
+"tyle='font-size: 11.00px; font-family: \"Arial\";'",
+"</text>\n<text x='102.63' y='140.54' text-anchor=",
+">Specialist and other",
+256
+]
+]
+},
+"text_edits": [
+[
+"e weighted hospital claims and public hospitals ",
+" (<a href=\"#fig-own\" class=\"quarto-xref\">Figure ",
+"or hospitals of other ownership billed 40.9%</strong>",
+256
+],
+[
+" hospital, 2015-2024. Weighted hospital claims; ",
+". Source: BPJS Kesehatan Sample Data, regular sa",
+"public hospitals are shown with the few hospitals of other ownership",
+128
+],
+[
+", 2015-2024.</strong> Weighted hospital claims; ",
+". Source: BPJS Kesehatan Sample Data, regular sa",
+"public hospitals are shown with the few hospitals of other ownership",
+128
+],
+[
+"s in the data from 2018.</strong> The share was ",
+"% in 2017 and 25.6% in 2018, so the field was no",
+"below 1",
+128
+],
+[
+"l field (FKP02) is not filled in the first years",
+". Source: BPJS Kesehatan Sample Data, regular sa",
+", and the share of 2017, below 1%, is not drawn",
+128
+],
+[
+"l field (FKP02) is not filled in the first years",
+". Source: BPJS Kesehatan Sample Data, regular sa",
+", and the share of 2017, below 1%, is not drawn",
+128
+],
+[
+"e numbers of 2015 to 2017 reflect an empty field",
+". Companion: Table 21. Source: BPJS Kesehatan Sa",
+"; the inpatient value of 2017 rests on fewer than 10 episodes and is not drawn",
+128
+],
+[
+"e numbers of 2015 to 2017 reflect an empty field",
+". Companion: <a href=\"#tbl-gate\" class=\"quarto-x",
+"; the inpatient value of 2017 rests on fewer than 10 episodes and is not drawn",
+128
+],
+[
+" inpatient claims with a recorded referrer; the ",
+". Source: BPJS Kesehatan Sample Data, regular sa",
+"most frequent types. Specialist and other: specialist clinics, pharmacies and laboratories, the last two with fewer than 10 claims each",
+128
+],
+[
+" inpatient claims with a recorded referrer; the ",
+". Source: BPJS Kesehatan Sample Data, regular sa",
+"most frequent types. Specialist and other: specialist clinics, pharmacies and laboratories, the last two with fewer than 10 claims each",
+128
+]
+]
+}

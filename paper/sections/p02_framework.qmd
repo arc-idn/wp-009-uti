@@ -1,0 +1,50 @@
+# Conceptual framework and hypotheses {#sec-framework}
+
+A person with urinary tract infection appears in claims only after a sequence of events, and any step can end without a record (@fig-framework). The infection starts in the bladder, and symptoms lead some people to seek care. The first contact may be with a primary care facility or a private provider. The infection can then spread to the kidney or encounter an obstruction, and some patients are admitted to a hospital that files a claim to JKN. The hypotheses describe the patterns expected in claims if the care pathway is plausible. Each hypothesis identifies the research question used to test the pattern (@tbl-hypotheses). The authors saw earlier results from the same data before writing the hypotheses. The hypotheses are not pre-registered. The analysis tests each hypothesis descriptively, without estimation.
+
+```{r}
+#| label: fig-framework
+#| fig-cap: "**Conceptual framework: the care pathway of a person with urinary tract infection, what claims record at each step and what lies outside claims.** The diagram is conceptual and no arrow was estimated. The upper boxes show what stays outside claims at each step, and the lower boxes show what claims record. Sources: ambulatory care sensitive conditions [@billings1993; @rosano2013]; framework developed for this paper."
+#| fig-width: 8
+#| fig-height: 5
+f_framework()
+```
+
+**Claims follow the number of members and the use of care, and the pandemic lowered use (H1).** The weighted number of patients served should grow over 2015 to 2024 as membership and access grew [@agustina2019]. The weighted number should fall in 2020 and 2021, when use of health services fell during the COVID-19 pandemic. Hospital admissions for urinary tract infection should rise over the period, as hospital stays for the infection rose in the United States [@simmering2017].
+
+**Women should form the majority of patients, with the largest excess in reproductive and middle age, and the excess should disappear at older ages (H2).** Women are significantly more likely than men to have a urinary tract infection [@foxman2002]. Older patients include men with urinary obstruction, for example from a stone [@haas2020]. The share of women among patients should therefore be highest between 18 and 44 years and lower at ages 65 years and over.
+
+**Primary care should record a substantial share of contacts, and most patients admitted to hospital should arrive without a recorded primary care contact for the infection (H3).** Hospital admission for an ambulatory care sensitive condition marks a gap in primary care [@billings1993; @rosano2013]. Primary care contacts with a urinary tract infection code should account for a large share of all contacts in the claims. A low share of admitted patients with a prior recorded contact would show that admissions arise outside the recorded primary care pathway or that primary care records the infection incompletely.
+
+**Hospital care for the infection should be mostly outpatient, with admission rarely linked to a referral from primary care (H4).** Most hospital claims should be outpatient claims. Primary care referral numbers should be common on outpatient claims and rare on inpatient claims because acutely ill patients may reach hospital through the emergency department or by direct admission.
+
+**Death in hospital is uncommon, and death rises with age and with the severity of the infection (H5).** Death in hospital should be rare overall. The ratio of deaths to inpatient episodes should be higher at ages 65 years and over than in younger adults. The mortality of patients with an upper-tract code should be higher than the mortality of other patients.
+
+**Diseases that impair the urinary tract should be common among hospital patients (H6).** Diabetes raises the risk and severity of the infection [@nitzan2015], pregnancy raises the risk [@ansaldi2023], and stones obstruct the urinary tract [@haas2020]. Hypertension, stones and diabetes should be among the most frequent coexisting conditions in hospital claims.
+
+**Inpatient care should account for most of the verified amount, and use of care should differ by membership segment and province (H7).** Admission is much more costly than outpatient care. Served rates should be higher among members with better access to health services. Members subsidised by the central or regional budget should have lower served rates than formal-sector employees if access limits use [@billings1993; @rosano2013]. Served rates describe use and not need.
+
+```{r}
+#| label: tbl-hypotheses
+#| tbl-cap: "Hypotheses, the pattern each hypothesis expects in claims, the research question that tests the hypothesis and the data that would test it further"
+tab(data.frame(
+  Hypothesis = paste0("H", 1:7),
+  `Pattern expected in claims` = c(
+    "More patients and more admissions over 2015 to 2024, with a fall in 2020 and 2021",
+    "A majority of women, the largest excess at ages 18 to 44, no excess at ages 65 and over",
+    "A large share of contacts in primary care; most admitted patients without a recorded primary care contact",
+    "Mostly outpatient hospital claims; a referral number common on outpatient claims and rare on inpatient claims",
+    "Deaths in hospital are rare and rise with age; higher mortality with an upper-tract code",
+    "Hypertension, stones and diabetes are the most frequent coexisting conditions",
+    "Inpatient claims carry most of the amount; lower served rates for subsidised members and in the east"),
+  `Tested in` = c("RQ1", "RQ2", "RQ3", "RQ4", "RQ5", "RQ6", "RQ7 and RQ8"),
+  `Data that would test further` = c(
+    "Annual member counts and hospital capacity by province",
+    "Annual member counts by age and sex; the stone and prostate status of each patient",
+    "Linked primary care records with the full list of diagnoses and the urine test",
+    "A hospital identifier and the route of admission",
+    "Deaths outside hospital from vital registration; a cause of death",
+    "Diagnoses from primary care and the full diagnosis fields of all years",
+    "Annual member counts by segment and province; household wealth"),
+  check.names = FALSE))
+```

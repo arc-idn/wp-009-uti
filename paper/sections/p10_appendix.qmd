@@ -1,0 +1,231 @@
+# Appendix {.unnumbered}
+
+## A.1 Companion tables {.unnumbered #sec-app-tables}
+
+The companion tables give the values behind the Chapter 5 figures and the denominators for the table of characteristics.
+
+```{r}
+#| label: tbl-table1-n
+#| tbl-cap: "Denominators of the columns of the table of characteristics"
+t_table1_n()
+```
+
+*Note.* Each column gives weighted and sample patient counts. The general population column includes all sample members. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: tbl-prev-total
+#| tbl-cap: "Patients served per year"
+t_prev_total()
+```
+
+*Note.* Patients with a code in primary care or hospital care count once in the year. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: tbl-prev-grp
+#| tbl-cap: "Patients served per year by diagnostic group"
+t_prev_grp()
+```
+
+*Note.* Each patient counts in the most severe group among the patient's codes. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: tbl-prev-rate
+#| tbl-cap: "Patients served per 100,000 members"
+t_prev_rate()
+```
+
+*Note.* Weighted patients divided by annual membership from the national social security council (DJSN). *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: tbl-inp-pts
+#| tbl-cap: "Patients admitted to hospital per year"
+t_inp_pts()
+```
+
+*Note.* Patients with at least one admission coded N10-N13, N30 or N39 in the year. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: tbl-inp-adm
+#| tbl-cap: "Admissions (inpatient episodes) per year"
+t_inp_adm()
+```
+
+*Note.* Inpatient episodes with a code in the case definition. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: tbl-agesex
+#| tbl-cap: "Patients by age group and sex"
+t_agesex()
+```
+
+*Note.* Weighted and sample patients with known age and sex. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: tbl-geo-prov
+#| tbl-cap: "Patients by province of residence, 20 provinces with the most patients"
+t_geo_prov()
+```
+
+*Note.* Weighted and sample patients with a known province. The share uses all weighted patients, including patients without a recorded province. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: tbl-los-grp
+#| tbl-cap: "Stay of inpatients by diagnostic group"
+t_los_grp()
+```
+
+*Note.* For sample inpatient episodes, Q1 and Q3 are the first and third quartiles of stay in days. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: tbl-gate
+#| tbl-cap: "Hospital episodes with a referral number from primary care, by year and setting"
+t_gate()
+```
+
+*Note.* Sample episodes; the referral field (FKP02) is empty in 2015 and 2016, and inpatient admissions often arrive without a referral from primary care. Values come from an earlier calculation of the same data, without recalculation. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: tbl-deserts
+#| tbl-cap: "The 12 provinces with the lowest cumulative served rate"
+t_deserts()
+```
+
+*Note.* Patients per 1,000 weighted provincial members. The ratio divides the highest provincial rate by each province's rate. Recalculated values matched an earlier analysis of the same data. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: tbl-comorbid
+#| tbl-cap: "Coexisting conditions among patients with a hospital claim"
+t_comorbid()
+```
+
+*Note.* Conditions come from principal and secondary diagnosis fields in hospital claims. The share is among patients with a hospital claim. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: tbl-comorbid-count
+#| tbl-cap: "Number of coexisting conditions per patient with a hospital claim"
+t_comorbid_count()
+```
+
+*Note.* Counts cover five conditions (diabetes, hypertension, chronic kidney disease, stones, prostatic enlargement). A missing diagnosis field does not count as a condition. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: tbl-cost-year
+#| tbl-cap: "Verified amount of hospital claims per year"
+t_cost_year()
+```
+
+*Note.* FKL48 for hospital claims with a code in the case definition. The raw in-sample amount comes from an earlier calculation of the same data, without recalculation (one decimal). *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: tbl-cbg
+#| tbl-cap: "The 12 INA-CBG payment groups with the highest amount"
+t_cbg()
+```
+
+*Note.* Weighted FKL48. Group names were shortened to 55 characters. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: tbl-unit
+#| tbl-cap: "Unit cost per claim by diagnostic group and setting"
+t_unit()
+```
+
+*Note.* For FKL48, P90 is the 90th percentile of the amount per claim. Values come from an earlier calculation of the same data, without recalculation. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: tbl-prov-rate
+#| tbl-cap: "Cumulative served rate per 100,000 members by province, 25 provinces with the highest rate"
+t_prov_rate()
+```
+
+*Note.* Weighted patients from 2015-2024 divided by weighted members of the province. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: tbl-sex-rate
+#| tbl-cap: "Cumulative served rate by sex"
+t_sex_rate()
+```
+
+*Note.* Weighted patients and weighted members of each sex. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: tbl-ses
+#| tbl-cap: "Share of patients ever admitted by membership segment"
+t_ses()
+```
+
+*Note.* The share is weighted. The test for an association between membership segment and ever being admitted is unweighted. Membership segment serves as a proxy for socioeconomic position, not household wealth. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: tbl-ci
+#| tbl-cap: "Concentration index of use by membership segment"
+t_ci()
+```
+
+*Note.* The ranking of segments (PBI APBN, PBI APBD, PBPU, PPU, non-workers) serves as a proxy for socioeconomic position. Values come from an earlier calculation of the same data, without recalculation. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: tbl-agestd
+#| tbl-cap: "Age-standardised burden ratio by membership segment"
+t_agestd()
+```
+
+*Note.* Direct standardisation uses the age structure of Indonesia in 2020. The ratio uses the age composition of the cohort as the reference. Values come from an earlier calculation of the same data, without recalculation. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+## A.2 Where the exhibits of the earlier edition went {.unnumbered #sec-app-map}
+
+Every exhibit of the earlier edition appears in this edition. @tbl-exhibit-map gives the place of each exhibit; the numbers behind each exhibit are in the folder `outputs/tables/`.
+
+```{r}
+#| label: tbl-exhibit-map
+#| tbl-cap: "Exhibits of the earlier edition and where they are in this edition"
+em <- read.csv("data/exhibit_map.csv", stringsAsFactors = FALSE)
+em$label_now <- vapply(strsplit(em$label_now, "; ", fixed = TRUE), function(x) paste0("@", x, collapse = "; "), "")
+tab(data.frame(`Earlier edition` = em$edition3_id, Title = em$title, `This edition` = em$label_now, check.names = FALSE))
+```
+
+*Note.* The framework figure and the tables of hypotheses, measures, assumptions, headline figures, data required, code map and revision history are new in this edition. *Source:* this study.
+
+## A.3 Code map {.unnumbered #sec-app-code}
+
+`r run_info()`
+
+{{< include sections/s_codemap.qmd >}}
+
+## A.4 Corrections and changes of label {.unnumbered #sec-corrections}
+
+**Edition 3 corrected the shares of coexisting conditions, and edition 4 corrects labels only.** In edition 2, the engine divided the patient counts of the coexisting conditions by all `r N$cohort_n$text` patients of the cohort, although hospital diagnosis fields exist only for the `r N$hosp_n$text` patients with a hospital claim. Edition 3 divides by `r N$hosp_n$text` (@tbl-comorbid-rev). The patient counts did not change. Edition 2 also counted a patient with no recorded condition among patients with three or more conditions (`r N$cc_old3$text` patients, `r N$cc_old3_pct$text`), an impossible result because the five conditions total `r N$cc_pairs$text` patient-condition pairs. Edition 3 withdrew the table and rebuilt the table from a patient-level extract of the condition flags. Edition 4 replaces the missing or Indonesian names of the four-character codes of @tbl-dx4 with the names of the WHO ICD-10, version 2019, and changes no count.
+
+```{r}
+#| label: tbl-comorbid-rev
+#| tbl-cap: "Shares of coexisting conditions corrected in edition 3"
+t_comorbid_rev()
+```
+
+*Note.* Patient counts did not change; only the denominator did. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; this study.
+
+## A.5 Revision history {.unnumbered #sec-app-revisions}
+
+```{r}
+#| label: tbl-revisions
+#| tbl-cap: "Revision history"
+tab(data.frame(
+  Edition = as.character(1:6),
+  Date = c("21 June 2026", "3 July 2026", "8 November 2026", "19 November 2026", "24 November 2026", "26 November 2026"),
+  Changes = c(
+    "First edition.",
+    "Edition deposited in English and Indonesian, with the English edition that shows the code.",
+    paste0("Corrections to published numbers. (1) The shares of coexisting conditions: the engine read the hospital diagnosis fields (FKL15A and SDX), which exist only for the ", N$hosp_n$text, " patients with a hospital claim, but divided the patient counts by all ", N$cohort_n$text,
+           " patients of the analytic cohort. The shares are now over the ", N$hosp_n$text, " patients (@tbl-comorbid-rev); the patient counts are unchanged. ",
+           "(2) The number of coexisting conditions per patient (@tbl-comorbid-count), recomputed from the hospital diagnosis rows of the ", N$hosp_n$text, " patients, with a missing diagnosis field counted as no diagnosis: the chart of edition 2 counted a missing field as a condition, so the group of three or more (",
+           N$cc_old3$text, " patients, ", N$cc_old3_pct$text, ") held patients with no recorded condition; none ", N$old_cc0$text, " becomes ", N$cc0$text, ", one ", N$old_cc1$text, " becomes ", N$cc1$text, ", two ", N$old_cc2$text, " becomes ", N$cc2$text, ", three or more ", N$cc_old3_pct$text, " becomes ", N$cc3$text, ". ",
+           "(3) The chart of the unit cost of inpatient care (@fig-unit) printed empty in edition 2 because of a label filter, and the chart shows the data of the table in edition 3. (4) The table of arithmetic checks (@tbl-validator) adds a ninth check, of the comorbidity denominator. ",
+           "The other tables and every other number are unchanged from edition 2. The cleaning and analysis re-run from the files in the folder; ten objects that the stored aggregate bundle lacks are rebuilt from the bundle or carried as printed from edition 2."),
+    paste("Rewritten as a paper organised by eight research questions: Introduction, Conceptual framework and hypotheses, Data, Methods, Results, Discussion, Data still required and Answers to the research questions, with 16 checked sources, an appendix with the companion tables, the exhibit map, the code map and the corrections, and English only.",
+          "Numbers are unchanged: every table of the earlier edition is reproduced from the same aggregate bundle.",
+          "Corrections of labels: the names of the four-character codes follow the WHO ICD-10, version 2019, and the groups are read as upper-tract, cystitis and unspecified codes.",
+          "New numbers in the text come from objects of the bundle that the earlier edition did not show: the cost per admission by hospital class, the sex of patients with an upper-tract code and the patients without a member-file record."),
+    "Reader language: builder terms and references to builder appendices removed from the reader's text; no number changed.",
+    "English wording revised throughout under the ARC Editorial Standard (substantive prose edit). Numbers, exhibits and pages unchanged."),
+  check.names = FALSE))
+```
